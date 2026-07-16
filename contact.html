@@ -163,11 +163,14 @@
           </div>
         </div>
         <div class="sr-right">
-          <div style="background:var(--ivory-warm);border:1px solid rgba(212,175,55,0.2);padding:48px 40px;">
-            <h3 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:8px;">Select a Date &amp; Time</h3>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Choose an available slot with Dr. Christina Blake.</p>
-            <div class="calendly-inline-widget" data-url="https://calendly.com/drchristinablake-heaventoearthchristiancounseling/30min?hide_event_type_details=0&hide_gdpr_banner=1&primary_color=d4af37" style="min-width:320px;height:700px;border-radius:0;overflow:hidden;"></div>
-              <script type="text/javascript">Calendly.initInlineWidget({url:'https://calendly.com/drchristinablake-heaventoearthchristiancounseling/30min?hide_event_type_details=0&hide_gdpr_banner=1&primary_color=d4af37',parentElement:document.querySelector('.calendly-inline-widget'),prefill:{},utm:{}});</script>
+          <div style="background:var(--ivory-warm);border:1px solid rgba(212,175,55,0.2);padding:56px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:520px;">
+            <div style="width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,0.35);background:rgba(212,175,55,0.06);margin-bottom:28px;">
+              <span class="material-symbols-outlined" style="font-size:38px;color:var(--gold);">event_available</span>
+            </div>
+            <div class="overline" style="justify-content:center;margin-bottom:18px;">Almost Here</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:14px;">Online Booking Coming Soon</h3>
+            <p style="font-size:14px;color:var(--text-body);line-height:1.8;max-width:380px;margin:0 auto 32px;">We're putting the finishing touches on a seamless scheduling experience. In the meantime, reach out and we'll help you book your session with Dr. Christina Blake.</p>
+            <a href="coming-soon.html" class="gold-btn">Learn More</a>
           </div>
         </div>
       </div>
@@ -319,7 +322,7 @@
   <script>
     function openCalendly(e) {
       if(e) e.preventDefault();
-      Calendly.initPopupWidget({url:'https://calendly.com/drchristinablake-heaventoearthchristiancounseling/30min'});
+      window.location.href = 'coming-soon.html';
       return false;
     }
   </script>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Coming Soon | Heaven To Earth Christian Counseling</title>
+  <meta name="description"
+    content="Online booking with Dr. Christina Blake is coming soon. We're preparing a seamless scheduling experience for your healing journey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --navy: #0D1F30;
+      --ivory: #F9F7F2;
+      --ivory-warm: #FBF9F6;
+      --cream: #F0EBE0;
+      --text-body: #3D4B58;
+      --text-muted: #7A8A96;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--navy);
+      color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 60% at 20% 25%, rgba(212, 175, 55, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 55% at 85% 80%, rgba(212, 175, 55, 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 32px 24px 0;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      color: var(--ivory);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .brand span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .card {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .overline::before,
+    .overline::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.5);
+    }
+
+    .icon-ring {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.06);
+      animation: floaty 4s ease-in-out infinite;
+    }
+
+    .icon-ring .material-symbols-outlined {
+      font-size: 40px;
+      color: var(--gold);
+    }
+
+    @keyframes floaty {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    h1 .accent {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .lead {
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.85;
+      color: rgba(249, 247, 242, 0.72);
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 34px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      background: #e0be4a;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(249, 247, 242, 0.25);
+      color: var(--ivory);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.4);
+      margin: 48px auto 0;
+    }
+
+    .contact-line {
+      margin-top: 24px;
+      font-size: 13px;
+      color: rgba(249, 247, 242, 0.55);
+    }
+
+    .contact-line a {
+      color: var(--gold);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-line a:hover {
+      border-color: var(--gold);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: rgba(249, 247, 242, 0.35);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: reveal 0.8s ease forwards;
+    }
+
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.18s; }
+    .d3 { animation-delay: 0.31s; }
+    .d4 { animation-delay: 0.44s; }
+    .d5 { animation-delay: 0.57s; }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .icon-ring {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      Heaven To Earth
+      <span>Christian Counseling</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="icon-ring reveal d1">
+        <span class="material-symbols-outlined">event_available</span>
+      </div>
+      <div class="overline reveal d2">Something Special Is On The Way</div>
+      <h1 class="reveal d3">Online Booking <br /><span class="accent">Coming Soon</span></h1>
+      <p class="lead reveal d4">
+        We're crafting a seamless scheduling experience so you can book your private
+        session with Dr. Christina Blake in just a few clicks. Please check back
+        shortly — your healing journey is worth the wait.
+      </p>
+      <div class="actions reveal d5">
+        <a href="contact.html" class="btn btn-gold">
+          <span class="material-symbols-outlined" style="font-size:16px;">mail</span>
+          Get In Touch
+        </a>
+        <a href="index.html" class="btn btn-ghost">Back To Home</a>
+      </div>
+      <div class="divider reveal d5"></div>
+      <p class="contact-line reveal d5">
+        Ready now? Reach us at
+        <a href="contact.html">our contact page</a> to begin.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Heaven To Earth Christian Counseling · All rights reserved
+  </footer>
+</body>
+
+</html>
