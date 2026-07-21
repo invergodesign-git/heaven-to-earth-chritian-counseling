@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Client Onboarding | Heaven To Earth Christian Counseling</title>
+  <meta name="description"
+    content="Complete your new client intake and agreements with Heaven To Earth Christian Counseling." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Sacramento&display=swap" rel="stylesheet" />
+  <style>
+    /* Self-hosted signature fonts (commercial-licensed, provided in /fonts). */
+    @font-face { font-family: 'Alucky'; src: url('fonts/Alucky.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Bettina Signature'; src: url('fonts/BettinaSignature.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Evas Signatures'; src: url('fonts/EvasSignatures.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Quetine'; src: url('fonts/Quetine.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'The Signature'; src: url('fonts/Thesignature.ttf') format('truetype'); font-display: swap; }
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #E8D07A;
+      --navy: #0D1F30;
+      --navy-mid: #1A2B3C;
+      --ivory: #F9F7F2;
+      --ivory-warm: #FBF9F6;
+      --cream: #F0EBE0;
+      --text-body: #3D4B58;
+      --text-muted: #7A8A96;
+      --line: rgba(13, 31, 48, 0.14);
+      --danger: #b3423a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--ivory);
+      color: var(--text-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    a { color: var(--gold); }
+
+    /* Header */
+    .site-head {
+      background: var(--navy);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .brand {
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      color: var(--ivory);
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--ivory-warm);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px 16px;
+    }
+
+    .progress-inner { max-width: 820px; margin: 0 auto; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-count {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(15px, 2.4vw, 20px);
+      color: var(--navy);
+      text-align: right;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(13, 31, 48, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 99px;
+      transition: width 0.45s ease;
+    }
+
+    /* Layout */
+    .wrap { max-width: 820px; margin: 0 auto; padding: 44px 24px 80px; }
+
+    .step { display: none; animation: fade 0.4s ease; }
+    .step.active { display: block; }
+
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .step-lead {
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step > h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4.5vw, 40px);
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .overline::before { content: ""; width: 28px; height: 1px; background: var(--gold); opacity: 0.6; }
+
+    .section {
+      margin-bottom: 36px;
+      padding-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-note { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+
+    .section-divider { height: 1px; background: var(--line); margin: 36px 0; }
+
+    /* Fields */
+    .field { margin-bottom: 18px; }
+
+    .field > label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .req { color: var(--gold); }
+    .opt { color: var(--text-muted); font-weight: 400; font-size: 11px; }
+
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 2fr 0.8fr 1fr; gap: 18px; }
+
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Choice controls */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+    }
+
+    @media (max-width: 620px) { .choice-grid { grid-template-columns: 1fr; } }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .choice input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--gold); flex-shrink: 0; cursor: pointer; }
+
+    .inline-choices { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+
+    /* Legal document box */
+    .doc-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px 28px;
+      min-height: 380px;
+      max-height: 62vh;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 620px) { .doc-box { max-height: 68vh; } }
+
+    .doc-box h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 18px; margin: 20px 0 8px; }
+    .doc-box h3:first-child { margin-top: 0; }
+    .doc-box p { font-size: 13.5px; color: var(--text-body); margin-bottom: 12px; line-height: 1.75; }
+    .doc-box ul { margin: 0 0 12px 20px; }
+    .doc-box li { font-size: 13.5px; color: var(--text-body); margin-bottom: 6px; line-height: 1.7; }
+    .doc-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; font-style: italic; }
+
+    /* Acknowledgment */
+    .ack {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 20px 22px;
+      margin-bottom: 26px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    /* Signature */
+    .sig-block { margin-top: 8px; }
+
+    .sig-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .sig-pad {
+      position: relative;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 6px;
+      height: 170px;
+      overflow: hidden;
+    }
+
+    .sig-pad canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .sig-baseline {
+      position: absolute;
+      left: 20px; right: 20px; bottom: 46px;
+      border-bottom: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .sig-hint { font-size: 12px; color: var(--text-muted); }
+
+    .sig-mode { display: flex; gap: 6px; margin-bottom: 10px; }
+    .sig-mode-btn {
+      font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+      padding: 7px 18px; border: 1px solid var(--line); border-radius: 8px;
+      background: #fff; color: var(--navy); cursor: pointer; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .sig-mode-btn:hover { border-color: var(--gold); }
+    .sig-mode-btn.active { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+    .sig-type-input {
+      width: 100%; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line);
+      border-radius: 8px; font-size: 15px; font-family: inherit; color: var(--navy); background: #fff;
+    }
+    .sig-type-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14); }
+    .sig-style-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sig-style-hint { width: 100%; font-size: 11.5px; color: var(--text-body); margin: 2px 0 2px; }
+    .sig-style-opt {
+      flex: 1 1 150px; max-width: 240px; border: 1.5px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; background: #fff; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .sig-style-opt:hover { border-color: var(--gold); }
+    .sig-style-opt.active { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16); }
+    .sig-style-opt span { display: block; font-size: 21px; line-height: 1.3; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+
+    .sig-clear {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sig-clear:hover { border-color: var(--gold); color: var(--gold); }
+
+    .sig-error { color: var(--danger); font-size: 12px; margin-top: 8px; display: none; }
+    .sig-block.invalid .sig-pad { border-color: var(--danger); }
+    .sig-block.invalid .sig-error { display: block; }
+
+    .optional-banner {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    /* Wizard nav */
+    .wizard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 15px 34px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-next { background: var(--gold); color: var(--navy); }
+    .btn-next:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3); }
+
+    .btn-back { background: transparent; color: var(--navy); border: 1px solid var(--line); }
+    .btn-back:hover { border-color: var(--navy); }
+    .btn-back[hidden] { visibility: hidden; }
+
+    .btn-skip {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; text-decoration: underline; font-family: 'Montserrat', sans-serif;
+    }
+    .btn-skip:hover { color: var(--gold); }
+
+    /* Welcome / finish */
+    .welcome-letter {
+      background: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 48px 44px;
+      box-shadow: 0 20px 60px rgba(13, 31, 48, 0.07);
+    }
+
+    .welcome-letter .seal {
+      width: 68px; height: 68px; margin: 0 auto 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.07);
+      color: var(--gold); font-family: 'Playfair Display', serif; font-size: 26px;
+    }
+
+    .welcome-letter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 34px);
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .welcome-letter p { font-size: 14.5px; color: var(--text-body); line-height: 1.85; margin-bottom: 16px; }
+
+    .welcome-sign {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .welcome-sign .name { color: var(--navy); font-size: 18px; }
+    .welcome-sign .role { font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.6; }
+    .welcome-sign .tag { color: var(--gold); font-style: italic; margin-top: 12px; font-size: 15px; }
+
+    /* Success overlay */
+    .success-screen { display: none; text-align: center; padding: 60px 24px; }
+    .success-screen.show { display: block; animation: fade 0.5s ease; }
+    .success-screen .check {
+      width: 84px; height: 84px; margin: 0 auto 26px;
+      border-radius: 50%; background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 40px;
+    }
+    .success-screen h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); margin-bottom: 14px; }
+    .success-screen p { font-size: 15px; color: var(--text-body); max-width: 460px; margin: 0 auto 30px; line-height: 1.8; }
+  </style>
+</head>
+
+<body>
+  <header class="site-head">
+    <a href="index.html" class="brand">Heaven To Earth<span>Christian Counseling</span></a>
+  </header>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-meta">
+        <span class="step-count">Step <span id="cur-step">1</span> of <span id="total-steps">10</span></span>
+        <span class="step-title" id="cur-title">New Client Intake</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <form id="onboarding-form" novalidate>
+    <div class="wrap">
+
+      <!-- ============ STEP 1: INTAKE ============ -->
+      <section class="step active" data-title="New Client Intake">
+        <div class="overline">Step 1</div>
+        <h1>New Client Intake Form</h1>
+        <p class="step-lead">Welcome! Thank you for choosing Heaven to Earth Christian Counseling. This information helps us understand your needs and prepare for your first session. All information you provide will be kept confidential in accordance with our policies.</p>
+
+        <div class="section">
+          <h2 class="section-title">Client Information</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="grid-2">
+            <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" name="intake_full_name" class="client-name-src" required /></div>
+            <div class="field"><label>Preferred Name <span class="opt">(if different)</span></label><input type="text" name="intake_preferred_name" /></div>
+            <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" name="intake_dob" class="client-dob-src" required /></div>
+            <div class="field"><label>Age</label><input type="number" name="intake_age" min="0" max="120" /></div>
+            <div class="field"><label>Gender <span class="opt">(optional)</span></label><input type="text" name="intake_gender" /></div>
+            <div class="field"><label>Address <span class="req">*</span></label><input type="text" name="intake_address" required /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>City <span class="req">*</span></label><input type="text" name="intake_city" required /></div>
+            <div class="field"><label>State <span class="req">*</span></label><input type="text" name="intake_state" required /></div>
+            <div class="field"><label>Zip <span class="req">*</span></label><input type="text" name="intake_zip" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Phone Number <span class="req">*</span></label><input type="tel" name="intake_phone" class="client-phone-src" required /></div>
+            <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" name="intake_email" required /></div>
+          </div>
+          <div class="field">
+            <label>Preferred Method of Communication</label>
+            <div class="inline-choices">
+              <label class="choice"><input type="checkbox" name="intake_comm" value="Phone" /> Phone</label>
+              <label class="choice"><input type="checkbox" name="intake_comm" value="Text" /> Text</label>
+              <label class="choice"><input type="checkbox" name="intake_comm" value="Email" /> Email</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Emergency Contact</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="grid-2">
+            <div class="field"><label>Name</label><input type="text" name="intake_ec_name" /></div>
+            <div class="field"><label>Relationship</label><input type="text" name="intake_ec_relationship" /></div>
+            <div class="field"><label>Phone Number</label><input type="tel" name="intake_ec_phone" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Spiritual Background</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="field">
+            <label>Do you currently attend a church or place of worship?</label>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="intake_church" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="intake_church" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field"><label>If yes, what is the name of your church?</label><input type="text" name="intake_church_name" /></div>
+          <div class="field">
+            <label>Would you like biblical principles and prayer incorporated into your sessions?</label>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="intake_prayer" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="intake_prayer" value="No" /> No</label>
+              <label class="choice"><input type="radio" name="intake_prayer" value="Occasionally" /> Occasionally</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">What Brings You Here?</h2>
+          <p class="section-note">Please check any areas you would like support with.</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Anxiety or excessive worry" /> Anxiety or excessive worry</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Depression or sadness" /> Depression or sadness</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Trauma recovery" /> Trauma recovery</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Grief and loss" /> Grief and loss</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Addiction recovery" /> Addiction recovery</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Relapse prevention" /> Relapse prevention</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Family conflict" /> Family conflict</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Relationship concerns" /> Relationship concerns</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Self-esteem" /> Self-esteem</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Life transitions" /> Life transitions</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Stress management" /> Stress management</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Anger management" /> Anger management</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Forgiveness" /> Forgiveness</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Spiritual growth" /> Spiritual growth</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Purpose and life direction" /> Purpose and life direction</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Women's issues" /> Women's issues</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Parenting" /> Parenting</label>
+            <label class="choice"><input type="checkbox" name="intake_concerns" value="Healthy boundaries" /> Healthy boundaries</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="intake_concerns_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Tell Me About Your Situation</h2>
+          <div class="field"><label>What has been happening that led you to seek counseling at this time?</label><textarea name="intake_situation" rows="4"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Goals</h2>
+          <div class="field"><label>What would you like to accomplish through counseling?</label><textarea name="intake_goals" rows="4"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Current Support System</h2>
+          <p class="section-note">Who do you rely on for support?</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="intake_support" value="Family" /> Family</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="Friends" /> Friends</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="Church" /> Church</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="Recovery Community" /> Recovery Community</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="Mentor" /> Mentor</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="Pastor" /> Pastor</label>
+            <label class="choice"><input type="checkbox" name="intake_support" value="No Current Support" /> No Current Support</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="intake_support_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Previous Counseling Experience</h2>
+          <div class="field">
+            <label>Have you participated in counseling or coaching before?</label>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="intake_prev" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="intake_prev" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field"><label>If yes, what was helpful?</label><textarea name="intake_prev_helpful" rows="3"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Current Medical Care</h2>
+          <div class="field">
+            <label>Are you currently under the care of a physician?</label>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="intake_medical" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="intake_medical" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field"><label>If yes, please explain</label><textarea name="intake_medical_explain" rows="3"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Medications <span class="opt">(optional)</span></h2>
+          <div class="field"><label>Please list any medications you would like us to be aware of.</label><textarea name="intake_medications" rows="3"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Safety</h2>
+          <div class="field">
+            <label>Are you currently experiencing a crisis that requires immediate emergency assistance? <span class="req">*</span></label>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="intake_crisis" value="Yes" required /> Yes</label>
+              <label class="choice"><input type="radio" name="intake_crisis" value="No" required /> No</label>
+            </div>
+          </div>
+          <div class="ack" style="background:#fbeceb;border-left-color:var(--danger);">If yes, please stop this intake process and contact <strong>911</strong>, go to your nearest emergency room, or contact the <strong>988 Suicide &amp; Crisis Lifeline</strong>.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Expectations</h2>
+          <div class="field"><label>What are you hoping to receive from your counseling experience?</label><textarea name="intake_expectations" rows="4"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Consent</h2>
+          <div class="ack">I certify that the information provided is accurate to the best of my knowledge. I understand that completing this intake form does not establish a therapeutic relationship with a licensed mental health professional and that services are provided as outlined in the informed consent and faith-based counseling disclosure documents.</div>
+          <label class="choice" style="margin-bottom:20px;"><input type="checkbox" name="intake_ack" value="agreed" required /> I certify and agree to the statement above. <span class="req">*</span></label>
+
+          <div class="sig-block" data-required="true">
+            <span class="sig-label">Client Signature <span class="req">*</span></span>
+            <div class="sig-pad">
+              <canvas class="sig-canvas"></canvas>
+              <div class="sig-baseline"></div>
+              <div class="sig-placeholder">Sign here with your mouse or finger</div>
+            </div>
+            <input type="hidden" name="intake_signature" class="sig-input" data-required="true" />
+            <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+            <div class="sig-error">Please provide your signature to continue.</div>
+          </div>
+          <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="intake_date" class="today-date" required /></div>
+        </div>
+      </section>
+
+      <!-- ============ STEP 2: INFORMED CONSENT ============ -->
+      <section class="step" data-title="Informed Consent">
+        <div class="overline">Step 2</div>
+        <h1>Informed Consent for Faith-Based Counseling Services</h1>
+        <p class="step-lead">Please read this document carefully. It explains the nature of the services provided, your rights and responsibilities as a client, and important practice policies.</p>
+
+        <div class="doc-box">
+          <h3>Nature of Services</h3>
+          <p>Heaven to Earth Christian Counseling provides faith-based counseling, life coaching, recovery support, biblical encouragement, and personal development services designed to promote emotional wellness, spiritual growth, and healthy life choices.</p>
+          <p>Services may include:</p>
+          <ul>
+            <li>Faith-based counseling</li>
+            <li>Biblical guidance and encouragement</li>
+            <li>Recovery support and relapse prevention</li>
+            <li>Goal setting and accountability</li>
+            <li>Grief and loss support</li>
+            <li>Trauma-informed coaching and support</li>
+            <li>Relationship and family guidance</li>
+            <li>Personal growth and life transition support</li>
+            <li>Purpose and leadership development</li>
+          </ul>
+          <p>These services are intended to support your personal and spiritual growth and are not a substitute for medical care, psychiatric treatment, psychological treatment, or psychotherapy provided by a licensed mental health professional.</p>
+          <h3>Scope of Practice</h3>
+          <p>Dr. Christina Blake provides services as a faith-centered counselor and recovery support specialist. Heaven to Earth Christian Counseling does not provide: psychiatric treatment, psychological testing, medical diagnosis, prescription medication management, court-ordered evaluations, emergency mental health services, or licensed psychotherapy.</p>
+          <p>If your needs fall outside the scope of this practice, you may be referred to an appropriately licensed professional or community resource.</p>
+          <h3>Voluntary Participation</h3>
+          <p>Participation in counseling is completely voluntary. You may discontinue services at any time. Likewise, Heaven to Earth Christian Counseling reserves the right to discontinue services if it is determined that your needs are beyond the scope of this practice or if continued services are not clinically or ethically appropriate.</p>
+          <h3>Faith-Based Approach</h3>
+          <p>Faith is the foundation of this practice. Sessions may include biblical principles, prayer, scripture, and Christian values when appropriate and when welcomed by the client. Every client will be treated with dignity, compassion, and respect regardless of religious background, denomination, or personal beliefs.</p>
+          <h3>Confidentiality</h3>
+          <p>Your privacy is important. Information shared during sessions will be treated as confidential to the extent permitted by applicable law. Confidentiality may be limited in situations including, but not limited to:</p>
+          <ul>
+            <li>A serious and imminent threat of harm to yourself or another person.</li>
+            <li>Suspected abuse or neglect when reporting is required by law.</li>
+            <li>A valid court order or other legal requirement to disclose information.</li>
+            <li>When you provide written authorization for information to be released.</li>
+          </ul>
+          <p>The confidentiality policy is explained further in the separate Confidentiality Agreement.</p>
+          <h3>Virtual Counseling</h3>
+          <p>Services are provided through secure virtual platforms. While reasonable steps are taken to protect your privacy, no electronic communication system can guarantee complete security. Clients are encouraged to attend sessions in a private location where conversations cannot be overheard.</p>
+          <h3>Scheduling and Attendance</h3>
+          <p>Sessions are scheduled by appointment only. Clients are expected to arrive on time and provide advance notice if they need to cancel or reschedule. Additional details are outlined in the Cancellation Policy.</p>
+          <h3>Fees and Payment</h3>
+          <p>Fees are due as outlined in the Financial Agreement before or at the time of service unless other arrangements have been made in writing.</p>
+          <h3>Emergencies</h3>
+          <p>Heaven to Earth Christian Counseling is not an emergency or crisis service. If you are experiencing a medical emergency, a mental health crisis, or thoughts of harming yourself or others, call 911, go to your nearest emergency department, or contact the 988 Suicide &amp; Crisis Lifeline immediately.</p>
+          <h3>Questions</h3>
+          <p>You are encouraged to ask questions at any time regarding the counseling process, practice policies, or services provided.</p>
+        </div>
+        <p class="doc-hint">Scroll to read the full document before signing.</p>
+
+        <div class="ack">I acknowledge that I have read and understand this Informed Consent. I understand the nature and scope of the services provided by Heaven to Earth Christian Counseling. I have had the opportunity to ask questions, and I voluntarily agree to participate in these services.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="consent_ack" value="agreed" required /> I have read, understand, and agree. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="consent_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="consent_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="consent_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 3: FAITH-BASED DISCLOSURE ============ -->
+      <section class="step" data-title="Faith-Based Disclosure">
+        <div class="overline">Step 3</div>
+        <h1>Faith-Based Counseling Disclosure</h1>
+        <p class="step-lead">Our approach is grounded in Christian values. Please review and indicate your preferences for faith integration.</p>
+
+        <div class="doc-box">
+          <h3>Our Mission</h3>
+          <p>Heaven to Earth Christian Counseling exists to provide compassionate, faith-centered support that encourages healing, hope, personal growth, and purpose. Our approach recognizes the value of addressing emotional, relational, and spiritual concerns in a respectful and supportive environment.</p>
+          <h3>Our Approach</h3>
+          <p>Services are grounded in Christian values and may incorporate biblical principles as part of the counseling process. Depending on your preferences and the goals of your sessions, services may include: biblical encouragement and discussion, prayer (with your permission), scripture reflection, faith-based coping strategies, forgiveness and reconciliation principles, personal growth and accountability, recovery support, and goal setting and purpose development. The level of faith integration is always discussed with you and will respect your comfort level and individual needs.</p>
+          <h3>Respect for Every Client</h3>
+          <p>Heaven to Earth Christian Counseling welcomes individuals from all backgrounds, denominations, and faith experiences. Every client will be treated with dignity, compassion, and respect. You are never required to participate in prayer, discuss Scripture, or engage in faith-based activities if you prefer not to do so.</p>
+          <h3>Scope of Services</h3>
+          <p>These services are not licensed psychotherapy, psychological treatment, psychiatric care, or medical treatment. If concerns arise that require services beyond the scope of this practice, appropriate referrals may be recommended.</p>
+          <h3>Your Participation</h3>
+          <p>Counseling is most effective when there is honesty, mutual respect, and active participation. While guidance and encouragement are provided, you remain responsible for the decisions you make and the actions you take outside of each session.</p>
+        </div>
+
+        <div class="section" style="margin-top:24px;">
+          <h2 class="section-title">Client Choice</h2>
+          <p class="section-note">I would like sessions to include (choose any that apply):</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Prayer when appropriate" /> Prayer when appropriate</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Scripture discussion" /> Scripture discussion</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Biblical guidance" /> Biblical guidance</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Christian accountability" /> Christian accountability</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Faith-based encouragement" /> Faith-based encouragement</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="Only practical life coaching with minimal faith discussion" /> Only practical life coaching with minimal faith discussion</label>
+            <label class="choice"><input type="checkbox" name="disclosure_pref" value="I prefer not to include faith-based practices at this time" /> I prefer not to include faith-based practices at this time</label>
+          </div>
+        </div>
+
+        <div class="ack">I have read and understand this Faith-Based Counseling Disclosure. I understand that I may choose the level of faith integration that is appropriate for me and that my preferences will be respected.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="disclosure_ack" value="agreed" required /> I have read, understand, and agree. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="disclosure_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="disclosure_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="disclosure_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 4: CONFIDENTIALITY ============ -->
+      <section class="step" data-title="Confidentiality Agreement">
+        <div class="overline">Step 4</div>
+        <h1>Confidentiality Agreement</h1>
+        <p class="step-lead">This agreement explains how your information will be handled and the circumstances under which confidentiality may be limited.</p>
+
+        <div class="doc-box">
+          <h3>Commitment to Confidentiality</h3>
+          <p>Information shared during counseling sessions, through intake forms, email, text messages, or other communications related to your services will be treated with respect and kept confidential to the extent permitted by applicable law. Client records are maintained securely and are accessible only as necessary for the operation of this practice.</p>
+          <h3>Limits of Confidentiality</h3>
+          <p>Confidentiality may be limited when disclosure is required or permitted by law, including situations such as:</p>
+          <ul>
+            <li>A reasonable belief that you present a serious and imminent risk of harm to yourself.</li>
+            <li>A reasonable belief that you present a serious and imminent risk of harm to another person.</li>
+            <li>Suspected abuse or neglect of a child, an older adult, or another protected person.</li>
+            <li>A valid court order or other legal process requiring disclosure.</li>
+            <li>When you provide written authorization for information to be shared.</li>
+          </ul>
+          <p>Only the information necessary to meet the legal or authorized purpose will be disclosed.</p>
+          <h3>Electronic Communication</h3>
+          <p>While reasonable safeguards are used, electronic communication carries some privacy risks. Electronic communication should be used for scheduling, billing, and general administrative matters. Sensitive or urgent concerns should be discussed during a counseling session whenever possible.</p>
+          <h3>Virtual Counseling Sessions</h3>
+          <p>Virtual sessions should be attended from a private location where conversations cannot be overheard. Clients are encouraged to use a secure internet connection, wear headphones when appropriate, limit interruptions, and protect their own privacy by choosing a confidential environment.</p>
+          <h3>Release of Information</h3>
+          <p>Your information will not be shared with family members, employers, attorneys, healthcare providers, clergy, or any other individual or organization without your written permission unless disclosure is required by law or necessary under one of the exceptions described above. A separate Authorization for Release of Information form must be completed before information is released voluntarily.</p>
+          <h3>Record Retention</h3>
+          <p>Client records are maintained in accordance with applicable record-retention requirements and practice policies, using reasonable administrative, physical, and electronic safeguards.</p>
+          <h3>Client Responsibilities</h3>
+          <p>As a client, you agree to provide accurate information, notify the practice of changes to your contact information, protect your own privacy during virtual sessions, and ask questions if you do not understand any aspect of this agreement.</p>
+        </div>
+
+        <div class="ack">I have read and understand this Confidentiality Agreement. I understand the protections provided for my personal information, the limits of confidentiality, and my responsibilities as a client of Heaven to Earth Christian Counseling.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="confidentiality_ack" value="agreed" required /> I have read, understand, and agree. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="confidentiality_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="confidentiality_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="confidentiality_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 5: TELEHEALTH ============ -->
+      <section class="step" data-title="Telehealth Agreement">
+        <div class="overline">Step 5</div>
+        <h1>Telehealth Services Agreement</h1>
+        <p class="step-lead">This agreement explains how telehealth services are provided, the benefits and risks of virtual sessions, and your responsibilities as a client.</p>
+
+        <div class="doc-box">
+          <h3>What Is Telehealth?</h3>
+          <p>Telehealth allows counseling sessions to take place remotely using secure technology, eliminating the need for in-person appointments. Clients can participate from a private location using a computer, tablet, or smartphone with internet access.</p>
+          <h3>Benefits of Telehealth</h3>
+          <ul>
+            <li>Convenient access to services from your home or other private location.</li>
+            <li>Reduced travel time and expenses.</li>
+            <li>Increased flexibility in scheduling.</li>
+            <li>Continued support during travel, illness, or other circumstances that make in-person meetings difficult.</li>
+          </ul>
+          <h3>Potential Risks</h3>
+          <ul>
+            <li>Internet or technology interruptions.</li>
+            <li>Reduced ability to observe certain nonverbal communication.</li>
+            <li>Possible privacy risks if sessions are conducted in a non-private location.</li>
+            <li>Technical difficulties that may require rescheduling or continuing by telephone when appropriate.</li>
+          </ul>
+          <h3>Client Responsibilities</h3>
+          <ul>
+            <li>Participate from a quiet, private location whenever possible.</li>
+            <li>Use a secure internet connection.</li>
+            <li>Ensure your device is adequately charged and functioning before the session.</li>
+            <li>Keep your contact information current.</li>
+            <li>Minimize interruptions during your appointment.</li>
+            <li>Refrain from recording sessions unless prior written permission has been provided by both parties.</li>
+          </ul>
+          <h3>Privacy and Confidentiality</h3>
+          <p>Reasonable measures are taken to protect the privacy of telehealth sessions. However, no electronic communication system can guarantee absolute security. You are responsible for protecting your own privacy by selecting a confidential location.</p>
+          <h3>Technology Issues</h3>
+          <p>If a technical problem interrupts your appointment, reasonable efforts will be made to reconnect. If video cannot be restored, the session may continue by telephone if appropriate, or it will be rescheduled as soon as possible.</p>
+          <h3>Emergencies</h3>
+          <p>Telehealth services are not appropriate for emergencies. If you are experiencing a medical emergency, a mental health crisis, or thoughts of harming yourself or others, call 911, go to the nearest emergency department, or contact the 988 Suicide &amp; Crisis Lifeline immediately.</p>
+          <h3>Consent for Telehealth</h3>
+          <p>By signing below, I acknowledge that I understand the nature of telehealth services and their potential benefits and limitations, I consent to receive counseling services through telehealth technology, and I understand that I may withdraw my consent for telehealth services at any time by notifying Heaven to Earth Christian Counseling.</p>
+        </div>
+
+        <div class="ack">I have read and understand this Telehealth Services Agreement and consent to receive services through telehealth technology.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="telehealth_ack" value="agreed" required /> I have read, understand, and consent. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="telehealth_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="telehealth_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="telehealth_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 6: COMMUNICATION & BOUNDARIES ============ -->
+      <section class="step" data-title="Communication & Boundaries">
+        <div class="overline">Step 6</div>
+        <h1>Communication &amp; Professional Boundaries Policy</h1>
+        <p class="step-lead">This policy explains how we communicate and what clients can expect outside of scheduled sessions.</p>
+
+        <div class="doc-box">
+          <h3>Communication Methods</h3>
+          <p>Telephone, email, text message, and a secure scheduling platform may be used for appointment scheduling, billing questions, and other administrative matters only.</p>
+          <h3>Response Time</h3>
+          <p>Every effort will be made to respond to messages within 1–2 business days during normal business hours. Messages received during evenings, weekends, or holidays will be returned as soon as reasonably possible on the next business day.</p>
+          <h3>Non-Emergency Practice</h3>
+          <p>Heaven to Earth Christian Counseling does not provide 24-hour crisis support, emergency counseling, or on-call services. If you are experiencing a medical emergency, a mental health crisis, or thoughts of harming yourself or others, immediately call 911, go to your nearest emergency department, or contact the 988 Suicide &amp; Crisis Lifeline. Do not rely on email, text messages, voicemail, or social media for emergency assistance.</p>
+          <h3>Social Media Policy</h3>
+          <p>Friend requests and follow requests from current clients on personal social media accounts will not be accepted. Counseling services will not be provided through social media messaging, and public interactions on social media do not establish a counseling relationship.</p>
+          <h3>Session Boundaries</h3>
+          <p>Counseling services are provided only during scheduled appointments. Brief communication between sessions may be appropriate for scheduling or administrative purposes but should not be used as a substitute for counseling sessions.</p>
+          <h3>Respectful Communication</h3>
+          <p>Both the client and counselor agree to communicate respectfully, honestly, and professionally. Abusive, threatening, discriminatory, or inappropriate behavior toward staff or the counselor may result in suspension or termination of services.</p>
+          <h3>Personal and Professional Boundaries</h3>
+          <p>Personal financial transactions outside of counseling services are not permitted. Dual relationships that could impair professional judgment will be avoided whenever possible. Gifts may be respectfully declined if accepting them could affect the professional relationship.</p>
+        </div>
+
+        <div class="ack">I have read and understand the Communication &amp; Professional Boundaries Policy and agree to respect the professional boundaries established to support a safe and effective counseling relationship.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="boundaries_ack" value="agreed" required /> I have read, understand, and agree. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="boundaries_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="boundaries_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="boundaries_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 7: FINANCIAL AGREEMENT ============ -->
+      <section class="step" data-title="Financial Agreement">
+        <div class="overline">Step 7</div>
+        <h1>Financial Agreement &amp; Payment Policy</h1>
+        <p class="step-lead">This agreement outlines the financial policies of the practice. Please read it carefully.</p>
+
+        <div class="doc-box">
+          <h3>Fees for Services</h3>
+          <p>Heaven to Earth Christian Counseling is a self-pay practice and does not bill insurance. Current fees for services are as follows:</p>
+          <ul>
+            <li>15-Minute Consultation: $30</li>
+            <li>Individual Counseling Session (50 minutes): $125</li>
+            <li>Group Session (if applicable): as applicable</li>
+            <li>Workshops or Special Programs: as applicable</li>
+          </ul>
+          <p>All fees are subject to change with reasonable advance notice.</p>
+          <h3>Payment</h3>
+          <p>Payment is due before or at the time of each scheduled session unless other arrangements have been made in writing. Clients are responsible for ensuring payment is submitted on time.</p>
+          <h3>Minimum Commitment</h3>
+          <p>To promote consistency and meaningful progress, new clients are asked to commit to a minimum of four (4) counseling sessions before deciding whether to continue services, unless circumstances require an earlier referral or termination.</p>
+          <h3>Missed Payments</h3>
+          <p>If payment is not received as agreed, future appointments may be postponed until the account has been brought current.</p>
+          <h3>Cancellation &amp; No-Show Policy</h3>
+          <p>Please provide at least 24 hours' notice to cancel or reschedule. Appointments canceled with less than 24 hours' notice or missed without prior notice may be subject to a cancellation fee, except in cases of emergencies or circumstances approved by the practice.</p>
+          <h3>Late Arrival</h3>
+          <p>If you arrive late, your appointment will still end at the originally scheduled time. If you are significantly late, the session may need to be rescheduled.</p>
+          <h3>Refund Policy</h3>
+          <p>Payment covers the time reserved specifically for your appointment. Fees for completed counseling sessions are generally non-refundable. If a technical issue on the practice's end prevents a session from taking place, the appointment will be rescheduled at no additional cost or an appropriate credit will be applied.</p>
+          <h3>Financial Hardship</h3>
+          <p>A limited number of reduced-fee appointments or payment arrangements may be available based on financial need and practice availability. Approval of reduced fees is at the sole discretion of the practice.</p>
+        </div>
+
+        <div class="section" style="margin-top:24px;">
+          <h2 class="section-title">Preferred Payment Method</h2>
+          <p class="section-note">Accepted forms of payment (select any you plan to use):</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="finance_payment" value="Credit/Debit Card" /> Credit/Debit Card</label>
+            <label class="choice"><input type="checkbox" name="finance_payment" value="Cash App" /> Cash App</label>
+            <label class="choice"><input type="checkbox" name="finance_payment" value="Zelle" /> Zelle</label>
+            <label class="choice"><input type="checkbox" name="finance_payment" value="PayPal" /> PayPal</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="finance_payment_other" /></div>
+        </div>
+
+        <div class="ack">I have read and understand the Financial Agreement &amp; Payment Policy. I agree to comply with the financial policies of Heaven to Earth Christian Counseling and understand that payment is my responsibility.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="finance_ack" value="agreed" required /> I have read, understand, and agree. <span class="req">*</span></label>
+
+        <div class="field" style="max-width:420px;"><label>Client Name <span class="req">*</span></label><input type="text" name="finance_client_name" class="client-name-auto" required /></div>
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="finance_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="finance_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 8: RELEASE AUTHORIZATION (OPTIONAL) ============ -->
+      <section class="step" data-title="Release of Information" data-optional="true">
+        <div class="overline">Step 8 &middot; Optional</div>
+        <h1>Authorization for Release of Information</h1>
+        <p class="step-lead">Complete this form only if you would like us to release or receive information from another individual or organization. You are not required to sign this to receive services.</p>
+
+        <div class="optional-banner">This form is <strong>optional</strong>. If it does not apply to you, click <strong>Skip this step</strong> below.</div>
+
+        <div class="section">
+          <h2 class="section-title">Client Information</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="grid-2">
+            <div class="field"><label>Client Name</label><input type="text" name="release_client_name" class="client-name-auto" /></div>
+            <div class="field"><label>Date of Birth</label><input type="date" name="release_dob" class="client-dob-auto" /></div>
+            <div class="field"><label>Phone Number</label><input type="tel" name="release_phone" class="client-phone-auto" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Authorization</h2>
+          <div class="inline-choices">
+            <label class="choice"><input type="radio" name="release_type" value="Release information" /> Release information to the party below</label>
+            <label class="choice"><input type="radio" name="release_type" value="Receive information" /> Receive information from the party below</label>
+            <label class="choice"><input type="radio" name="release_type" value="Both" /> Both release and receive</label>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Person or Organization Authorized</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="grid-2">
+            <div class="field"><label>Name</label><input type="text" name="release_party_name" /></div>
+            <div class="field"><label>Organization <span class="opt">(if applicable)</span></label><input type="text" name="release_party_org" /></div>
+            <div class="field"><label>Relationship to Client</label><input type="text" name="release_party_relationship" /></div>
+            <div class="field"><label>Phone Number</label><input type="tel" name="release_party_phone" /></div>
+            <div class="field"><label>Email Address</label><input type="email" name="release_party_email" /></div>
+            <div class="field"><label>Mailing Address</label><input type="text" name="release_party_address" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Information to Be Released or Received</h2>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="release_info" value="Appointment attendance" /> Appointment attendance</label>
+            <label class="choice"><input type="checkbox" name="release_info" value="Treatment goals" /> Treatment goals</label>
+            <label class="choice"><input type="checkbox" name="release_info" value="Progress updates" /> Progress updates</label>
+            <label class="choice"><input type="checkbox" name="release_info" value="Recommendations" /> Recommendations</label>
+            <label class="choice"><input type="checkbox" name="release_info" value="Care coordination" /> Care coordination</label>
+            <label class="choice"><input type="checkbox" name="release_info" value="Billing information" /> Billing information</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="release_info_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Purpose of the Release</h2>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="release_purpose" value="Coordination of care" /> Coordination of care</label>
+            <label class="choice"><input type="checkbox" name="release_purpose" value="Continuity of services" /> Continuity of services</label>
+            <label class="choice"><input type="checkbox" name="release_purpose" value="Personal request" /> Personal request</label>
+            <label class="choice"><input type="checkbox" name="release_purpose" value="Legal matter" /> Legal matter</label>
+            <label class="choice"><input type="checkbox" name="release_purpose" value="Educational purposes" /> Educational purposes</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="release_purpose_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Expiration of Authorization</h2>
+          <div class="inline-choices" style="margin-bottom:12px;">
+            <label class="choice"><input type="radio" name="release_expiration" value="Specific date" /> A specific date</label>
+            <label class="choice"><input type="radio" name="release_expiration" value="Until revoked" /> Until I revoke it in writing</label>
+          </div>
+          <div class="field" style="max-width:260px;"><label>Specific date <span class="opt">(if selected)</span></label><input type="date" name="release_expiration_date" /></div>
+        </div>
+
+        <div class="ack">I understand that I am not required to sign this authorization as a condition of receiving services, that only the information authorized above will be shared, and that a copy of this signed authorization is as valid as the original. I may revoke this authorization at any time in writing.</div>
+
+        <div class="field" style="max-width:420px;"><label>Client Name</label><input type="text" name="release_ack_name" class="client-name-auto" /></div>
+        <div class="sig-block" data-required="false">
+          <span class="sig-label">Client Signature <span class="opt">(if completing this form)</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="release_signature" class="sig-input" data-required="false" />
+          <div class="sig-actions"><span class="sig-hint">Optional signature.</span><button type="button" class="sig-clear">Clear</button></div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date</label><input type="date" name="release_date" /></div>
+      </section>
+
+      <!-- ============ STEP 9: WELLNESS & GROWTH PLAN ============ -->
+      <section class="step" data-title="Wellness & Growth Plan">
+        <div class="overline">Step 9</div>
+        <h1>Client Wellness &amp; Growth Plan</h1>
+        <p class="step-lead">This plan is developed collaboratively with Dr. Christina Blake to identify meaningful goals and action steps for personal, emotional, and spiritual growth. It may be updated as you progress.</p>
+
+        <div class="section">
+          <h2 class="section-title">Client Information</h2>
+          <div class="section-divider" style="margin-top:14px;"></div>
+          <div class="grid-2">
+            <div class="field"><label>Client Name <span class="req">*</span></label><input type="text" name="wellness_client_name" class="client-name-auto" required /></div>
+            <div class="field"><label>Date</label><input type="date" name="wellness_date" class="today-date" /></div>
+            <div class="field"><label>Date Plan Initiated</label><input type="date" name="wellness_initiated" /></div>
+            <div class="field"><label>Expected Review Date</label><input type="date" name="wellness_review" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Primary Areas of Focus</h2>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Anxiety and Stress Management" /> Anxiety and Stress Management</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Grief and Loss" /> Grief and Loss</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Trauma Recovery" /> Trauma Recovery</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Addiction Recovery" /> Addiction Recovery</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Relapse Prevention" /> Relapse Prevention</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Relationship Challenges" /> Relationship Challenges</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Family Relationships" /> Family Relationships</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Self-Esteem and Confidence" /> Self-Esteem and Confidence</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Healthy Boundaries" /> Healthy Boundaries</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Emotional Healing" /> Emotional Healing</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Anger Management" /> Anger Management</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Forgiveness" /> Forgiveness</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Spiritual Growth" /> Spiritual Growth</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Life Transition" /> Life Transition</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Purpose and Calling" /> Purpose and Calling</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Leadership Development" /> Leadership Development</label>
+            <label class="choice"><input type="checkbox" name="wellness_areas" value="Women's Empowerment" /> Women's Empowerment</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="wellness_areas_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">My Vision for Growth</h2>
+          <div class="field"><label>What changes would you like to see in your life over the next several months?</label><textarea name="wellness_vision" rows="4"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">My Goals</h2>
+          <div class="field"><label>Goal 1</label><textarea name="wellness_goal1" rows="2"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Steps I will take</label><input type="text" name="wellness_goal1_steps" /></div>
+            <div class="field"><label>Target Date</label><input type="date" name="wellness_goal1_date" /></div>
+          </div>
+          <div class="field" style="margin-top:8px;"><label>Goal 2</label><textarea name="wellness_goal2" rows="2"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Steps I will take</label><input type="text" name="wellness_goal2_steps" /></div>
+            <div class="field"><label>Target Date</label><input type="date" name="wellness_goal2_date" /></div>
+          </div>
+          <div class="field" style="margin-top:8px;"><label>Goal 3</label><textarea name="wellness_goal3" rows="2"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Steps I will take</label><input type="text" name="wellness_goal3_steps" /></div>
+            <div class="field"><label>Target Date</label><input type="date" name="wellness_goal3_date" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">My Strengths</h2>
+          <div class="field"><label>What strengths, gifts, or personal qualities will help you reach your goals?</label><textarea name="wellness_strengths" rows="3"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Current Support System</h2>
+          <p class="section-note">People who encourage my growth:</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Family" /> Family</label>
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Friends" /> Friends</label>
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Church" /> Church</label>
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Mentor" /> Mentor</label>
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Recovery Community" /> Recovery Community</label>
+            <label class="choice"><input type="checkbox" name="wellness_support" value="Accountability Partner" /> Accountability Partner</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="wellness_support_other" /></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Potential Obstacles</h2>
+          <div class="field"><label>What challenges may interfere with your progress?</label><textarea name="wellness_obstacles" rows="3"></textarea></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">My Action Steps</h2>
+          <p class="section-note">Between sessions, I agree to:</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Complete assigned reflection exercises" /> Complete assigned reflection exercises</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Practice healthy coping strategies" /> Practice healthy coping strategies</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Spend time in prayer or personal reflection" /> Spend time in prayer or personal reflection</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Journal my thoughts and progress" /> Journal my thoughts and progress</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Attend recovery meetings or support groups" /> Attend recovery meetings or support groups</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Read recommended resources" /> Read recommended resources</label>
+            <label class="choice"><input type="checkbox" name="wellness_actions" value="Communicate concerns during scheduled sessions" /> Communicate concerns during scheduled sessions</label>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Other</label><input type="text" name="wellness_actions_other" /></div>
+        </div>
+
+        <div class="ack">I understand that meaningful growth requires honesty, consistency, and personal effort. I agree to actively participate in my counseling journey and work toward the goals outlined in this Wellness &amp; Growth Plan.</div>
+        <label class="choice" style="margin-bottom:22px;"><input type="checkbox" name="wellness_ack" value="agreed" required /> I commit to this plan. <span class="req">*</span></label>
+
+        <div class="sig-block" data-required="true">
+          <span class="sig-label">Client Signature <span class="req">*</span></span>
+          <div class="sig-pad"><canvas class="sig-canvas"></canvas><div class="sig-baseline"></div><div class="sig-placeholder">Sign here with your mouse or finger</div></div>
+          <input type="hidden" name="wellness_signature" class="sig-input" data-required="true" />
+          <div class="sig-actions"><span class="sig-hint">Draw your signature above.</span><button type="button" class="sig-clear">Clear</button></div>
+          <div class="sig-error">Please provide your signature to continue.</div>
+        </div>
+        <div class="field" style="margin-top:16px;max-width:260px;"><label>Date <span class="req">*</span></label><input type="date" name="wellness_sign_date" class="today-date" required /></div>
+      </section>
+
+      <!-- ============ STEP 10: WELCOME LETTER ============ -->
+      <section class="step" data-title="Welcome">
+        <div class="overline">Final Step</div>
+        <h1>You're All Set</h1>
+        <p class="step-lead">Thank you for completing your onboarding. Here is a personal welcome from Dr. Christina Blake. A copy will also be sent to your email.</p>
+
+        <div class="welcome-letter">
+          <div class="seal">&#10013;</div>
+          <h2>Welcome to Heaven to Earth Christian Counseling</h2>
+          <p>Dear Valued Client,</p>
+          <p>Thank you for choosing to begin this journey of healing, hope, and transformation with me. It is an honor to walk alongside you as you pursue emotional wellness, spiritual growth, personal healing, and renewed purpose.</p>
+          <p>At Heaven to Earth Christian Counseling, I believe healing involves the whole person&mdash;mind, heart, spirit, and life experiences. My goal is to provide a safe, confidential, faith-centered environment where you can openly share your story without fear of judgment. Whether you are navigating grief, trauma, addiction recovery, life transitions, relationship challenges, or simply seeking clarity and direction, you will be met with compassion, respect, and genuine care.</p>
+          <p>As your Faith-Centered Counseling and Recovery Support Specialist, I will provide biblical encouragement, practical guidance, accountability, and evidence-informed coaching principles designed to help you move forward with confidence and purpose. While faith is the foundation of this practice, every session honors your individual journey and progresses at a pace that is comfortable for you.</p>
+          <p>Please note that Heaven to Earth Christian Counseling provides faith-based counseling, coaching, recovery support, and life guidance. These services are not a substitute for licensed mental health therapy, psychiatric care, or emergency medical services.</p>
+          <p>To provide the greatest opportunity for meaningful growth, clients begin with a minimum commitment of four sessions. This allows us to build trust, establish goals, and create a personalized plan that supports lasting transformation rather than temporary solutions.</p>
+          <p>All sessions are conducted virtually through a secure platform, allowing you to receive support from the privacy and comfort of your own space.</p>
+          <p>Thank you again for placing your trust in Heaven to Earth Christian Counseling. I pray this becomes a place where healing begins, hope is restored, and purpose is rediscovered. I look forward to serving you.</p>
+          <div class="welcome-sign">
+            <div style="font-size:13px;color:var(--text-muted);font-family:'Montserrat',sans-serif;margin-bottom:6px;">With faith and compassion,</div>
+            <div class="name">Dr. Christina Blake, D.Hum.</div>
+            <div class="role">Founder &amp; Faith-Centered Counseling and Recovery Support Specialist<br />Heaven to Earth Christian Counseling</div>
+            <div class="tag">Healed by Faith. Transformed with Purpose.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nav -->
+      <div class="wizard-nav" id="wizard-nav">
+        <button type="button" class="btn btn-back" id="btn-back" hidden>&larr; Back</button>
+        <button type="button" class="btn-skip" id="btn-skip" hidden>Skip this step</button>
+        <button type="button" class="btn btn-next" id="btn-next">Continue &rarr;</button>
+      </div>
+
+      <!-- Success -->
+      <div class="success-screen" id="success-screen">
+        <div class="check">&#10003;</div>
+        <h2>Thank You!</h2>
+        <p>Your onboarding forms have been submitted successfully. A copy has been downloaded for your records, a welcome email is on its way, and Dr. Christina Blake will be in touch soon to begin your journey.</p>
+        <p style="font-size:13px;color:var(--text-muted);">You'll be returned to the home page in a few seconds&hellip;</p>
+        <a href="index.html" class="btn btn-next" style="justify-content:center;">Return to Home</a>
+      </div>
+
+    </div>
+  </form>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="assets/app-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Supabase client (null until assets/app-config.js is filled in).
+      var supa = typeof window.getSupabaseClient === 'function' ? window.getSupabaseClient() : null;
+
+      var form = document.getElementById('onboarding-form');
+      var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+      var total = steps.length;
+      var current = 0;
+
+      var elCur = document.getElementById('cur-step');
+      var elTotal = document.getElementById('total-steps');
+      var elTitle = document.getElementById('cur-title');
+      var elFill = document.getElementById('progress-fill');
+      var btnBack = document.getElementById('btn-back');
+      var btnNext = document.getElementById('btn-next');
+      var btnSkip = document.getElementById('btn-skip');
+      var wizardNav = document.getElementById('wizard-nav');
+      var successScreen = document.getElementById('success-screen');
+
+      elTotal.textContent = total;
+
+      // Prefill today's date on relevant date inputs
+      var today = new Date();
+      var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      document.querySelectorAll('.today-date').forEach(function (d) { if (!d.value) d.value = iso; });
+
+      /* ---------- Signature pads ---------- */
+      function initSignaturePad(pad) {
+        if (pad.dataset.inited === '1') return;
+        var canvas = pad.querySelector('canvas');
+        var placeholder = pad.querySelector('.sig-placeholder');
+        var block = pad.closest('.sig-block');
+        var hidden = block.querySelector('.sig-input');
+        var ctx = canvas.getContext('2d');
+        var ratio = Math.max(window.devicePixelRatio || 1, 1);
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return; // not visible yet
+        canvas.width = rect.width * ratio;
+        canvas.height = rect.height * ratio;
+        ctx.scale(ratio, ratio);
+        ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0D1F30';
+
+        var drawing = false, last = null, hasInk = false;
+
+        function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+        function start(e) { drawing = true; last = pos(e); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} }
+        function move(e) {
+          if (!drawing) return;
+          e.preventDefault();
+          var p = pos(e);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          last = p;
+          if (!hasInk) { hasInk = true; if (placeholder) placeholder.style.display = 'none'; }
+        }
+        function end() {
+          if (!drawing) return;
+          drawing = false;
+          if (hasInk) {
+            hidden.value = canvas.toDataURL('image/png');
+            if (block) block.classList.remove('invalid');
+          }
+        }
+
+        canvas.addEventListener('pointerdown', start);
+        canvas.addEventListener('pointermove', move);
+        canvas.addEventListener('pointerup', end);
+        canvas.addEventListener('pointercancel', end);
+        canvas.addEventListener('pointerleave', end);
+
+        pad.querySelector('.sig-baseline'); // keep baseline
+
+        // ----- Draw / Type mode toggle (injected once per signature) -----
+        var mode = 'draw';
+        var sigLabel = block.querySelector('.sig-label');
+        var modeWrap = document.createElement('div');
+        modeWrap.className = 'sig-mode';
+        modeWrap.innerHTML =
+          '<button type="button" class="sig-mode-btn active" data-mode="draw">Draw</button>' +
+          '<button type="button" class="sig-mode-btn" data-mode="type">Type</button>';
+        if (sigLabel && sigLabel.nextSibling) block.insertBefore(modeWrap, sigLabel.nextSibling);
+        else block.insertBefore(modeWrap, pad);
+
+        var typeInput = document.createElement('input');
+        typeInput.type = 'text';
+        typeInput.className = 'sig-type-input';
+        typeInput.placeholder = 'Type your full name';
+        typeInput.style.display = 'none';
+        block.insertBefore(typeInput, pad.nextSibling);
+
+        // Signature style picker (DocuSign-style): the typed name is previewed
+        // in several handwriting fonts and the client chooses the one they like.
+        var SIG_FONTS = [
+          { label: 'Alucky', fam: 'Alucky' },
+          { label: 'Bettina', fam: 'Bettina Signature' },
+          { label: 'Evas', fam: 'Evas Signatures' },
+          { label: 'Quetine', fam: 'Quetine' },
+          { label: 'The Signature', fam: 'The Signature' },
+          { label: 'Great Vibes', fam: 'Great Vibes' },
+          { label: 'Sacramento', fam: 'Sacramento' },
+          { label: 'Dancing', fam: 'Dancing Script' }
+        ];
+        function fontOf(fam) { return "'" + fam + "', cursive"; }
+        var selectedFam = SIG_FONTS[0].fam;
+        if (document.fonts && document.fonts.load) {
+          SIG_FONTS.forEach(function (f) { document.fonts.load("48px '" + f.fam + "'"); });
+        }
+
+        var styleRow = document.createElement('div');
+        styleRow.className = 'sig-style-row';
+        styleRow.style.display = 'none';
+        styleRow.innerHTML = '<div class="sig-style-hint">Choose a signature style:</div>' +
+          SIG_FONTS.map(function (f, i) {
+            return '<button type="button" class="sig-style-opt' + (i === 0 ? ' active' : '') +
+              '" data-fam="' + f.fam + '"><span style="font-family:' + fontOf(f.fam) + ';">Your name</span></button>';
+          }).join('');
+        block.insertBefore(styleRow, typeInput.nextSibling);
+        var styleOpts = styleRow.querySelectorAll('.sig-style-opt');
+
+        function updatePreviews() {
+          var t = typeInput.value.trim() || 'Your name';
+          styleOpts.forEach(function (o) { o.querySelector('span').textContent = t; });
+        }
+
+        var loadedFonts = {};
+        function renderTyped() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var text = typeInput.value.trim();
+          if (!text) { hidden.value = ''; return; }
+          var size = 48;
+          ctx.fillStyle = '#0D1F30';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+          var maxW = rect.width - 28;
+          ctx.font = size + 'px ' + fontOf(selectedFam);
+          while (ctx.measureText(text).width > maxW && size > 16) { size -= 2; ctx.font = size + 'px ' + fontOf(selectedFam); }
+          ctx.fillText(text, rect.width / 2, rect.height / 2);
+          hidden.value = canvas.toDataURL('image/png');
+          if (block) block.classList.remove('invalid');
+          if (!loadedFonts[selectedFam] && document.fonts && document.fonts.load) {
+            document.fonts.load("48px '" + selectedFam + "'").then(function () { loadedFonts[selectedFam] = true; renderTyped(); });
+          }
+        }
+
+        styleOpts.forEach(function (o) {
+          o.addEventListener('click', function () {
+            selectedFam = o.getAttribute('data-fam');
+            styleOpts.forEach(function (x) { x.classList.remove('active'); });
+            o.classList.add('active');
+            renderTyped();
+          });
+        });
+
+        function setMode(m) {
+          mode = m;
+          modeWrap.querySelectorAll('.sig-mode-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-mode') === m);
+          });
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasInk = false; hidden.value = '';
+          if (m === 'type') {
+            canvas.style.pointerEvents = 'none';
+            typeInput.style.display = '';
+            styleRow.style.display = '';
+            if (placeholder) placeholder.style.display = 'none';
+            updatePreviews();
+            typeInput.focus();
+            renderTyped();
+          } else {
+            canvas.style.pointerEvents = '';
+            typeInput.style.display = 'none';
+            styleRow.style.display = 'none';
+            typeInput.value = '';
+            if (placeholder) placeholder.style.display = '';
+          }
+        }
+
+        modeWrap.querySelectorAll('.sig-mode-btn').forEach(function (b) {
+          b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+        });
+        typeInput.addEventListener('input', function () { updatePreviews(); renderTyped(); });
+
+        var clearBtn = block.querySelector('.sig-clear');
+        if (clearBtn) clearBtn.addEventListener('click', function () {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasInk = false; hidden.value = ''; typeInput.value = '';
+          if (mode === 'type') updatePreviews();
+          if (placeholder) placeholder.style.display = (mode === 'type') ? 'none' : '';
+        });
+
+        pad.dataset.inited = '1';
+      }
+
+      function initPadsIn(stepEl) {
+        stepEl.querySelectorAll('.sig-pad').forEach(initSignaturePad);
+      }
+
+      /* ---------- Name / detail autofill ---------- */
+      function syncClientDetails() {
+        var name = (form.querySelector('.client-name-src') || {}).value || '';
+        var dob = (form.querySelector('.client-dob-src') || {}).value || '';
+        var phone = (form.querySelector('.client-phone-src') || {}).value || '';
+        if (name) document.querySelectorAll('.client-name-auto').forEach(function (i) { if (!i.value) i.value = name; });
+        if (dob) document.querySelectorAll('.client-dob-auto').forEach(function (i) { if (!i.value) i.value = dob; });
+        if (phone) document.querySelectorAll('.client-phone-auto').forEach(function (i) { if (!i.value) i.value = phone; });
+      }
+
+      /* ---------- Validation ---------- */
+      function validateStep(stepEl) {
+        var fields = stepEl.querySelectorAll('input, select, textarea');
+        for (var i = 0; i < fields.length; i++) {
+          var f = fields[i];
+          if (f.type === 'hidden') continue;
+          if (!f.checkValidity()) { f.reportValidity(); f.focus(); return false; }
+        }
+        var sigs = stepEl.querySelectorAll('.sig-input[data-required="true"]');
+        for (var j = 0; j < sigs.length; j++) {
+          if (!sigs[j].value) {
+            var block = sigs[j].closest('.sig-block');
+            if (block) { block.classList.add('invalid'); block.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            return false;
+          }
+        }
+        return true;
+      }
+
+      /* ---------- Navigation ---------- */
+      function showStep(index) {
+        steps[current].classList.remove('active');
+        current = index;
+        var stepEl = steps[current];
+        stepEl.classList.add('active');
+
+        elCur.textContent = current + 1;
+        elTitle.textContent = stepEl.dataset.title || '';
+        elFill.style.width = ((current) / (total - 1) * 100) + '%';
+
+        btnBack.hidden = current === 0;
+        btnSkip.hidden = stepEl.dataset.optional !== 'true';
+        btnNext.innerHTML = current === total - 1 ? 'Submit &amp; Finish' : 'Continue &rarr;';
+
+        syncClientDetails();
+        // init signature pads after the step is visible
+        requestAnimationFrame(function () { initPadsIn(stepEl); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goNext() {
+        var stepEl = steps[current];
+        if (!validateStep(stepEl)) return;
+        if (current === total - 1) { submitForms(); return; }
+        showStep(current + 1);
+      }
+
+      function goBack() { if (current > 0) showStep(current - 1); }
+
+      function skipStep() {
+        // Clear optional step inputs so skipped data isn't submitted
+        var stepEl = steps[current];
+        stepEl.querySelectorAll('input, textarea, select').forEach(function (f) {
+          if (f.classList.contains('client-name-auto') || f.classList.contains('client-dob-auto') || f.classList.contains('client-phone-auto')) return;
+          if (f.type === 'checkbox' || f.type === 'radio') f.checked = false;
+          else f.value = '';
+        });
+        if (current < total - 1) showStep(current + 1);
+      }
+
+      /* ---------- PDF packet generator (jsPDF, text-flow) ----------
+         Builds a clean, branded PDF of every completed form with the client's
+         answers and signatures. Text is laid out line-by-line so it paginates
+         naturally and never gets clipped at a page boundary. */
+      function buildPacketPdfBlob() {
+        var JsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!JsPDF) throw new Error('jsPDF not loaded');
+
+        var doc = new JsPDF({ unit: 'pt', format: 'a4', compress: true });
+        var PW = doc.internal.pageSize.getWidth();
+        var PH = doc.internal.pageSize.getHeight();
+        var ML = 52, MR = 52, MT = 66, MB = 56;
+        var CW = PW - ML - MR;
+        var y = MT;
+
+        var NAVY = [13, 31, 48];
+        var GOLD = [176, 141, 45];
+        var BODY = [51, 51, 51];
+        var MUTED = [120, 120, 120];
+        var LINE = [210, 205, 195];
+
+        function setColor(c) { doc.setTextColor(c[0], c[1], c[2]); }
+
+        function drawHeader() {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); setColor(NAVY);
+          doc.text('HEAVEN TO EARTH CHRISTIAN COUNSELING', ML, 38);
+          doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]); doc.setLineWidth(1);
+          doc.line(ML, 47, PW - MR, 47);
+        }
+        drawHeader();
+
+        function addPage() { doc.addPage(); y = MT; drawHeader(); }
+        function ensure(h) { if (y + h > PH - MB) addPage(); }
+
+        function fmtD(v) {
+          if (!v) return '';
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v));
+          if (!m) return String(v);
+          var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          return mo[parseInt(m[2], 10) - 1] + ' ' + parseInt(m[3], 10) + ', ' + m[1];
+        }
+
+        function textBlock(str, o) {
+          o = o || {};
+          var size = o.size || 10.5;
+          var lh = o.lh || size * 1.45;
+          var indent = o.indent || 0;
+          if (o.before) y += o.before;
+          doc.setFont(o.font || 'helvetica', o.style || 'normal');
+          doc.setFontSize(size);
+          setColor(o.color || BODY);
+          var lines = doc.splitTextToSize(String(str), CW - indent);
+          for (var i = 0; i < lines.length; i++) {
+            ensure(lh);
+            doc.text(lines[i], ML + indent, y);
+            y += lh;
+          }
+          if (o.after != null) y += o.after; else y += 5;
+        }
+
+        function sectionHead(str) {
+          y += 8; ensure(24);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); setColor(NAVY);
+          doc.text(String(str).toUpperCase(), ML, y);
+          y += 5;
+          doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]); doc.setLineWidth(0.7);
+          doc.line(ML, y, ML + CW, y);
+          y += 11;
+        }
+
+        function fieldLine(label, value) {
+          if (value === '' || value == null) return;
+          y += 1;
+          if (label) {
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(9); setColor(MUTED);
+            var ll = doc.splitTextToSize(String(label), CW);
+            for (var i = 0; i < ll.length; i++) { ensure(12); doc.text(ll[i], ML, y); y += 12; }
+          }
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(11); setColor(BODY);
+          var vl = doc.splitTextToSize(String(value), CW);
+          for (var j = 0; j < vl.length; j++) { ensure(15); doc.text(vl[j], ML, y); y += 15; }
+          y += 5;
+        }
+
+        function checkLine(str, checked) {
+          textBlock((checked ? '[X]  ' : '[  ]  ') + str, { size: 10, style: checked ? 'bold' : 'normal', after: 7 });
+        }
+
+        function bullet(str) {
+          var size = 10.5, lh = size * 1.45, indent = 14;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(size); setColor(BODY);
+          var lines = doc.splitTextToSize(String(str), CW - indent);
+          for (var i = 0; i < lines.length; i++) {
+            ensure(lh);
+            if (i === 0) doc.text('\u2022', ML + 3, y);
+            doc.text(lines[i], ML + indent, y);
+            y += lh;
+          }
+          y += 3;
+        }
+
+        function signature(label, dataUrl) {
+          var imgW = 200, imgH = 62;
+          ensure(imgH + 34);
+          y += 6;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9); setColor(MUTED);
+          doc.text(String(label || 'Signature').toUpperCase(), ML, y);
+          y += 8;
+          if (dataUrl && String(dataUrl).indexOf('data:image') === 0) {
+            try { doc.addImage(dataUrl, 'PNG', ML, y, imgW, imgH); } catch (e) { /* ignore bad image */ }
+          } else {
+            doc.setFont('helvetica', 'italic'); doc.setFontSize(9.5); setColor(MUTED);
+            doc.text('(not signed)', ML, y + imgH - 20);
+          }
+          y += imgH;
+          doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.7);
+          doc.line(ML, y, ML + imgW + 24, y);
+          y += 14;
+        }
+
+        var SKIP = { 'overline': 1, 'seal': 1, 'section-divider': 1, 'doc-hint': 1, 'sig-actions': 1, 'sig-error': 1, 'sig-placeholder': 1, 'sig-baseline': 1, 'sig-hint': 1, 'sig-mode': 1, 'sig-style-row': 1 };
+
+        function txt(node) {
+          var c = node.cloneNode(true);
+          var rm = c.querySelectorAll('.req, .opt, canvas, button, input, textarea, select, script, style');
+          for (var i = 0; i < rm.length; i++) rm[i].parentNode.removeChild(rm[i]);
+          return (c.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function controlValue(ctrl) {
+          if (ctrl.tagName === 'SELECT') { var o = ctrl.options[ctrl.selectedIndex]; return o ? o.text.trim() : ''; }
+          var v = (ctrl.value || '').trim();
+          if (ctrl.type === 'date') return fmtD(v);
+          return v;
+        }
+
+        function choiceValues(group) {
+          var boxes = group.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+          var out = [];
+          for (var i = 0; i < boxes.length; i++) {
+            if (boxes[i].checked) {
+              var lab = boxes[i].closest('label');
+              out.push(lab ? txt(lab) : (boxes[i].value || ''));
+            }
+          }
+          return out;
+        }
+
+        function handleField(node) {
+          var label = node.querySelector(':scope > label');
+          var labelText = label ? txt(label) : '';
+          var grp = node.querySelector('.inline-choices, .choice-grid, .choices');
+          if (grp) {
+            var vals = choiceValues(grp);
+            fieldLine(labelText, vals.length ? vals.join(',   ') : '—');
+            return;
+          }
+          var ctrl = node.querySelector('input:not([type="hidden"]), textarea, select');
+          if (!ctrl) { if (labelText) textBlock(labelText, { style: 'bold', size: 10 }); return; }
+          if (ctrl.type === 'checkbox' || ctrl.type === 'radio') { checkLine(labelText, ctrl.checked); return; }
+          fieldLine(labelText, controlValue(ctrl));
+        }
+
+        function classIsSkipped(node) {
+          for (var k in SKIP) { if (SKIP.hasOwnProperty(k) && node.classList.contains(k)) return true; }
+          return false;
+        }
+
+        function handle(node) {
+          if (node.nodeType !== 1) return;
+          var tag = node.tagName;
+          if (tag === 'CANVAS' || tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'H1') return;
+          if (classIsSkipped(node)) return;
+
+          if (node.classList.contains('sig-block')) {
+            var lab = node.querySelector('.sig-label');
+            var inp = node.querySelector('.sig-input');
+            signature(lab ? txt(lab) : 'Signature', inp ? inp.value : '');
+            return;
+          }
+          if (node.classList.contains('ack')) { textBlock(txt(node), { style: 'italic', size: 9.5, color: MUTED, before: 4, after: 8 }); return; }
+          if (node.classList.contains('field')) { handleField(node); return; }
+          if (node.classList.contains('inline-choices') || node.classList.contains('choice-grid') || node.classList.contains('choices')) {
+            var vals = choiceValues(node);
+            fieldLine(null, vals.length ? vals.join(',   ') : '—');
+            return;
+          }
+          if (tag === 'H2') { sectionHead(txt(node)); return; }
+          if (tag === 'H3') { textBlock(txt(node), { font: 'times', style: 'bold', size: 12, color: NAVY, before: 8, after: 4 }); return; }
+          if (tag === 'UL' || tag === 'OL') {
+            var lis = node.querySelectorAll(':scope > li');
+            for (var i = 0; i < lis.length; i++) bullet(txt(lis[i]));
+            y += 3;
+            return;
+          }
+          if (tag === 'LABEL') {
+            if (node.classList.contains('choice')) {
+              var box = node.querySelector('input');
+              checkLine(txt(node), box && box.checked);
+            } else {
+              textBlock(txt(node), { style: 'bold', size: 10 });
+            }
+            return;
+          }
+          if (tag === 'P') {
+            var t = txt(node);
+            if (!t) return;
+            if (node.classList.contains('step-lead')) textBlock(t, { style: 'italic', size: 10, color: MUTED, after: 8 });
+            else textBlock(t, { size: 10.5, after: 6 });
+            return;
+          }
+          if (node.children && node.children.length) { walk(node); return; }
+          var leaf = txt(node);
+          if (leaf) textBlock(leaf, { size: 10.5 });
+        }
+
+        function walk(el) {
+          var kids = el.children;
+          for (var i = 0; i < kids.length; i++) handle(kids[i]);
+        }
+
+        // --- Cover block on page 1 ---
+        var clientName = (form.querySelector('[name="intake_full_name"]') || {}).value || '';
+        y += 6;
+        doc.setFont('times', 'bold'); doc.setFontSize(20); setColor(NAVY);
+        doc.text('Client Onboarding Packet', ML, y); y += 24;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); setColor(MUTED);
+        if (clientName) { doc.text('Prepared for: ' + clientName, ML, y); y += 15; }
+        doc.text('Submitted: ' + fmtD(new Date().toISOString().slice(0, 10)) +
+          '   ·   ' + new Date().toLocaleTimeString(), ML, y);
+        y += 10;
+        doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.6);
+        doc.line(ML, y, ML + CW, y); y += 6;
+
+        // --- Each form starts on its own page ---
+        var steps = form.querySelectorAll('.step');
+        for (var s = 0; s < steps.length; s++) {
+          if (s > 0) addPage();
+          var step = steps[s];
+          var over = step.querySelector('.overline');
+          var h1 = step.querySelector('h1');
+          if (over) { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); setColor(GOLD); ensure(14); doc.text(txt(over).toUpperCase(), ML, y); y += 14; }
+          if (h1) { doc.setFont('times', 'bold'); doc.setFontSize(16); setColor(NAVY); var hl = doc.splitTextToSize(txt(h1), CW); for (var hi = 0; hi < hl.length; hi++) { ensure(20); doc.text(hl[hi], ML, y); y += 20; } }
+          y += 4; doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]); doc.setLineWidth(0.8); doc.line(ML, y, ML + 60, y); y += 12;
+          walk(step);
+        }
+
+        // --- Page numbers / footer on every page ---
+        var total = doc.getNumberOfPages();
+        for (var p = 1; p <= total; p++) {
+          doc.setPage(p);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8); setColor(MUTED);
+          doc.text('Confidential — Heaven to Earth Christian Counseling', ML, PH - 30);
+          doc.text('Page ' + p + ' of ' + total, PW - MR, PH - 30, { align: 'right' });
+        }
+
+        return doc.output('blob');
+      }
+
+      /* ---------- Submit ---------- */
+      function submitForms() {
+        var data = {};
+        var fd = new FormData(form);
+        fd.forEach(function (value, key) {
+          if (data.hasOwnProperty(key)) {
+            if (!Array.isArray(data[key])) data[key] = [data[key]];
+            data[key].push(value);
+          } else { data[key] = value; }
+        });
+        data._submittedAt = new Date().toISOString();
+        if (bookingCtx) data._cal_booking = bookingCtx;
+
+        function done() {
+          wizardNav.style.display = 'none';
+          document.getElementById('progress-wrap').style.display = 'none';
+          steps[current].classList.remove('active');
+          successScreen.classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          // Send the client back to the home page after they've seen the
+          // confirmation (and the PDF download has kicked off). The "Return to
+          // Home" button is still there for anyone who wants to leave sooner.
+          setTimeout(function () { window.location.href = 'index.html'; }, 6000);
+        }
+
+        function fail(err) {
+          btnNext.disabled = false; btnNext.innerHTML = 'Submit &amp; Finish';
+          console.error(err);
+          alert('There was a problem submitting your forms. Please try again, or contact us if the issue continues.');
+        }
+
+        // Top-level identity columns make the dashboard list fast; the full
+        // set of answers + signatures lives in the JSONB `payload` column.
+        var record = {
+          full_name: data.intake_full_name || data.client_name || '',
+          email: data.intake_email || '',
+          phone: data.intake_phone || data.client_phone || '',
+          payload: data,
+        };
+
+        // ---- Signed PDF packet helpers -------------------------------------
+        function slugName() {
+          return String(data.intake_full_name || 'client')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'client';
+        }
+        function packetFilename() { return 'H2E-Intake-' + slugName() + '.pdf'; }
+
+        function downloadBlob(blob, filename) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        }
+
+        // Render every completed form (filled values + signatures) into one clean,
+        // print-quality PDF. We build the document with jsPDF directly (text flows
+        // line-by-line and paginates automatically), so nothing is ever cut across
+        // a page break — unlike screenshotting the interactive wizard.
+        function buildPacket() {
+          try {
+            var blob = buildPacketPdfBlob();
+            return Promise.resolve(blob);
+          } catch (e) {
+            console.error('PDF build failed', e);
+            return Promise.resolve(null);
+          }
+        }
+
+        if (!supa) {
+          // Supabase not configured yet: still generate the packet, then persist locally.
+          btnNext.disabled = true; btnNext.textContent = 'Preparing...';
+          buildPacket().then(function (blob) {
+            if (blob) downloadBlob(blob, packetFilename());
+            try { localStorage.setItem('h2e_onboarding_' + Date.now(), JSON.stringify(data)); } catch (e) {}
+            done();
+          });
+          return;
+        }
+
+        btnNext.disabled = true; btnNext.textContent = 'Preparing document...';
+        buildPacket()
+          .then(function (blob) {
+            if (blob) {
+              downloadBlob(blob, packetFilename());
+              var path = 'packets/' + Date.now() + '-' + slugName() + '.pdf';
+              return supa.storage.from('submissions')
+                .upload(path, blob, { contentType: 'application/pdf', upsert: false })
+                .then(function (up) { if (!up.error) { data._pdf_path = path; } else { console.error('PDF upload failed', up.error); } })
+                .catch(function (e) { console.error('PDF upload error', e); });
+            }
+          })
+          .catch(function () { /* never block submission on PDF issues */ })
+          .then(function () {
+            btnNext.textContent = 'Submitting...';
+            return supa.from('client_submissions').insert(record).then(function (res) {
+              if (res.error) { fail(res.error); return; }
+              done();
+            });
+          })
+          .catch(fail);
+      }
+
+      btnNext.addEventListener('click', goNext);
+      btnBack.addEventListener('click', goBack);
+      btnSkip.addEventListener('click', skipStep);
+      form.addEventListener('submit', function (e) { e.preventDefault(); goNext(); });
+
+      /* ---------- Cal.com success-redirect prefill + booking link ----------
+         When Cal.com redirects the client here right after a (paid) booking,
+         it can forward booking parameters. Names vary by Cal.com version, so
+         we try several. This prefills the intake fields and remembers the
+         booking so the dashboard can link the form to its booking. */
+      var bookingCtx = null;
+      (function prefillFromBooking() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var keys = [];
+          params.forEach(function (_v, k) { keys.push(k); });
+          if (!keys.length) return;
+
+          function firstOf(cands) {
+            for (var i = 0; i < cands.length; i++) {
+              var v = params.get(cands[i]);
+              if (v) return v;
+            }
+            return '';
+          }
+          function setField(name, val) {
+            if (!val) return;
+            var input = form.querySelector('[name="' + name + '"]');
+            if (input && !input.value) {
+              input.value = val;
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+
+          setField('intake_full_name', firstOf(['name', 'attendeeName', 'fullName', 'full_name']));
+          setField('intake_email', firstOf(['email', 'attendeeEmail', 'bookerEmail']));
+          setField('intake_phone', firstOf(['phone', 'attendeePhone', 'phoneNumber', 'smsReminderNumber']));
+
+          var raw = {};
+          params.forEach(function (v, k) { raw[k] = v; });
+          bookingCtx = {
+            uid: firstOf(['uid', 'bookingUid', 'bookingId']),
+            event_type: firstOf(['eventType', 'type', 'eventTypeSlug']),
+            start_time: firstOf(['startTime', 'date']),
+            raw: raw,
+          };
+        } catch (e) { /* prefill is best-effort; never block the form */ }
+      })();
+
+      showStep(0);
+    })();
+  </script>
+</body>
+
+</html>

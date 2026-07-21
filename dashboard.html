@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Heaven To Earth Christian Counseling</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    :root {
+      --navy: #0D1F30;
+      --navy-soft: #16324a;
+      --gold: #D4AF37;
+      --gold-soft: #e0be4a;
+      --ivory: #F9F7F2;
+      --ivory-warm: #f3efe6;
+      --text-body: #4a5563;
+      --line: rgba(13, 31, 48, 0.10);
+      --shadow: 0 10px 40px rgba(13, 31, 48, 0.10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ivory);
+      color: var(--navy);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .material-symbols-outlined { font-size: 20px; line-height: 1; vertical-align: middle; }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+    .overline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+    }
+    .overline::before { content: ''; width: 26px; height: 1px; background: var(--gold); display: inline-block; }
+
+    /* ---------------- Login ---------------- */
+    .auth-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(212, 175, 55, 0.10), transparent),
+        var(--navy);
+    }
+    .auth-card {
+      width: 100%; max-width: 420px; background: var(--ivory);
+      border-radius: var(--radius); padding: 44px 38px; box-shadow: var(--shadow);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .auth-logo {
+      width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 22px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--navy); color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .auth-card h1 { font-size: 26px; text-align: center; margin-bottom: 6px; }
+    .auth-card .sub { text-align: center; font-size: 13px; color: var(--text-body); margin-bottom: 28px; }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--navy); margin-bottom: 7px;
+    }
+    .field input {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+      font-family: inherit; font-size: 14px; color: var(--navy); background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+      padding: 12px 22px; border-radius: 10px; border: none; cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-gold { background: var(--gold); color: var(--navy); width: 100%; }
+    .btn-gold:hover { background: var(--gold-soft); }
+    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--navy); }
+
+    .auth-error {
+      display: none; background: rgba(200, 40, 40, 0.08); color: #b02a2a;
+      border: 1px solid rgba(200, 40, 40, 0.25); border-radius: 10px;
+      padding: 11px 14px; font-size: 13px; margin-bottom: 18px;
+    }
+    .auth-error.show { display: block; }
+
+    .config-note {
+      display: none; background: rgba(212, 175, 55, 0.10); color: #7a5c00;
+      border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 10px;
+      padding: 12px 14px; font-size: 12.5px; line-height: 1.6; margin-bottom: 20px;
+    }
+    .config-note.show { display: block; }
+    .config-note code { background: rgba(13, 31, 48, 0.06); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+    /* ---------------- App shell ---------------- */
+    .app { display: none; }
+    .app.show { display: block; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 26px; height: 66px; background: var(--navy); color: var(--ivory);
+      box-shadow: 0 2px 20px rgba(13, 31, 48, 0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .mark {
+      width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(212, 175, 55, 0.14); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .brand .name { font-family: 'Playfair Display', serif; font-size: 16px; line-height: 1.1; }
+    .brand .name small { display: block; font-family: 'Montserrat'; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(249, 247, 242, 0.55); margin-top: 2px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .who { font-size: 12.5px; color: rgba(249, 247, 242, 0.7); }
+    .who b { color: var(--ivory); font-weight: 600; }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06); color: var(--ivory); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px; padding: 9px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; font-family: inherit; transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .layout { max-width: 1240px; margin: 0 auto; padding: 28px 26px 60px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .tab {
+      background: none; border: none; font-family: inherit; font-size: 13.5px; font-weight: 600;
+      color: var(--text-body); padding: 12px 16px; cursor: pointer; position: relative;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .tab.active { color: var(--navy); }
+    .tab.active::after {
+      content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--gold);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .page-head h2 { font-size: 26px; }
+    .page-head p { font-size: 13px; color: var(--text-body); margin-top: 4px; }
+
+    /* Stat cards */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 30px; }
+    .stat {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+      box-shadow: 0 4px 18px rgba(13, 31, 48, 0.05);
+    }
+    .stat .ico {
+      width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: rgba(212, 175, 55, 0.12); color: var(--gold); margin-bottom: 14px;
+    }
+    .stat .num { font-family: 'Playfair Display', serif; font-size: 32px; line-height: 1; color: var(--navy); }
+    .stat .lbl { font-size: 12px; color: var(--text-body); margin-top: 8px; letter-spacing: 0.03em; }
+
+    /* Toolbar */
+    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .search {
+      flex: 1; min-width: 220px; position: relative;
+    }
+    .search .material-symbols-outlined { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-body); }
+    .search input {
+      width: 100%; padding: 11px 14px 11px 42px; border: 1px solid var(--line); border-radius: 10px;
+      font-family: inherit; font-size: 14px; background: #fff;
+    }
+    .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.13); }
+
+    /* Table */
+    .table-wrap { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 18px rgba(13, 31, 48, 0.05); }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-body); font-weight: 600; padding: 15px 20px; background: var(--ivory-warm);
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td { padding: 15px 20px; font-size: 13.5px; border-bottom: 1px solid var(--line); color: var(--navy); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { cursor: pointer; transition: background 0.15s; }
+    tbody tr:hover { background: rgba(212, 175, 55, 0.06); }
+    .cell-name { font-weight: 600; }
+    .cell-sub { font-size: 12px; color: var(--text-body); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: rgba(34, 139, 87, 0.10); color: #1c7a4d;
+      border: 1px solid rgba(34, 139, 87, 0.2);
+    }
+    .row-view { color: var(--gold); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+    .empty { text-align: center; padding: 64px 24px; color: var(--text-body); }
+    .empty .material-symbols-outlined { font-size: 46px; color: rgba(13, 31, 48, 0.18); margin-bottom: 12px; display: block; }
+    .empty h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+    .empty p { font-size: 13px; max-width: 380px; margin: 0 auto; line-height: 1.7; }
+
+    /* Detail slide-over */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(13, 31, 48, 0.45); backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 50;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100%);
+      background: var(--ivory); z-index: 60; box-shadow: -10px 0 50px rgba(13, 31, 48, 0.3);
+      transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column;
+    }
+    .drawer.show { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 24px 26px; border-bottom: 1px solid var(--line); background: #fff;
+    }
+    .drawer-head h3 { font-size: 22px; margin-bottom: 4px; }
+    .drawer-head .meta { font-size: 12.5px; color: var(--text-body); }
+    .drawer-close { background: none; border: none; cursor: pointer; color: var(--text-body); padding: 4px; border-radius: 8px; }
+    .drawer-close:hover { background: var(--ivory-warm); color: var(--navy); }
+    .drawer-body { overflow-y: auto; padding: 8px 26px 40px; flex: 1; }
+
+    .sec { margin-top: 26px; }
+    .sec-title {
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--gold);
+      padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kv { display: grid; grid-template-columns: 40% 60%; gap: 4px 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { font-size: 12.5px; color: var(--text-body); }
+    .kv .v { font-size: 13.5px; color: var(--navy); font-weight: 500; word-break: break-word; }
+    .sig-box { margin-top: 6px; }
+    .sig-box img { max-width: 240px; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+
+    .loading { text-align: center; padding: 60px; color: var(--text-body); font-size: 14px; }
+    .spinner {
+      width: 30px; height: 30px; border: 3px solid rgba(212, 175, 55, 0.25); border-top-color: var(--gold);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(13, 31, 48, 0.5); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 70;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--ivory); border-radius: var(--radius);
+      padding: 32px 30px; box-shadow: var(--shadow); border: 1px solid rgba(212, 175, 55, 0.25);
+      animation: fade 0.2s ease;
+    }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .modal h3 { font-size: 22px; margin-bottom: 4px; }
+    .modal-sub { font-size: 13px; color: var(--text-body); margin-bottom: 22px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .pw-success {
+      display: none; background: rgba(34, 139, 87, 0.10); color: #1c7a4d;
+      border: 1px solid rgba(34, 139, 87, 0.25); border-radius: 10px;
+      padding: 11px 14px; font-size: 13px; margin-bottom: 18px;
+    }
+    .pw-success.show { display: block; }
+
+    /* Select */
+    .select {
+      padding: 11px 38px 11px 14px; border: 1px solid var(--line); border-radius: 10px;
+      font-family: inherit; font-size: 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5563' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 14px center;
+      color: var(--navy); cursor: pointer; -webkit-appearance: none; appearance: none;
+    }
+    .select:focus { outline: none; border-color: var(--gold); }
+
+    /* Toggle switch */
+    .switch {
+      width: 50px; height: 28px; border-radius: 999px; border: none; background: rgba(13, 31, 48, 0.18);
+      position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+    }
+    .switch .knob {
+      position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); transition: transform 0.2s;
+    }
+    .switch[aria-checked="true"] { background: #1c7a4d; }
+    .switch[aria-checked="true"] .knob { transform: translateX(22px); }
+    .switch.small { width: 42px; height: 24px; }
+    .switch.small .knob { width: 18px; height: 18px; }
+    .switch.small[aria-checked="true"] .knob { transform: translateX(18px); }
+
+    /* Master switch bar */
+    .master-switch {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 24px; margin-bottom: 24px; box-shadow: 0 4px 18px rgba(13, 31, 48, 0.05);
+    }
+    .ms-title { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); }
+    .ms-sub { font-size: 12.5px; color: var(--text-body); margin-top: 4px; max-width: 480px; }
+
+    /* Package cards */
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .pkg-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px;
+      box-shadow: 0 4px 18px rgba(13, 31, 48, 0.05); transition: opacity 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .pkg-card.inactive { opacity: 0.55; }
+    .pkg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .pkg-cat {
+      display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .pkg-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); }
+    .pkg-meta { font-size: 12px; color: var(--text-body); margin-top: 3px; }
+    .pkg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 16px; }
+    .pkg-fields .mini label { display: block; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-body); margin-bottom: 5px; font-weight: 600; }
+    .pkg-fields .mini input {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 13.5px; color: var(--navy);
+    }
+    .pkg-fields .mini input:focus { outline: none; border-color: var(--gold); }
+    .pkg-toggles { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: auto; }
+    .pkg-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pkg-toggle-row .lbl { font-size: 13px; color: var(--navy); font-weight: 500; }
+    .pkg-toggle-row .lbl small { display: block; font-size: 11px; color: var(--text-body); font-weight: 400; margin-top: 2px; }
+    .pkg-save-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .pkg-saved { font-size: 12px; color: #1c7a4d; opacity: 0; transition: opacity 0.2s; }
+    .pkg-saved.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .cell-hide { display: none; }
+      .pkg-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .who { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== LOGIN ==================== -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo"><span class="material-symbols-outlined" style="font-size:28px;">church</span></div>
+      <h1>Admin Access</h1>
+      <p class="sub">Heaven To Earth Christian Counseling</p>
+
+      <div class="config-note" id="config-note">
+        <strong>Supabase not configured yet.</strong><br />
+        Open <code>assets/app-config.js</code> and add your <code>SUPABASE_URL</code> and
+        <code>SUPABASE_ANON_KEY</code>, then run <code>supabase-schema.sql</code> in the SQL editor.
+      </div>
+
+      <form id="login-form">
+        <div class="auth-error" id="auth-error"></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-gold" id="login-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APP ==================== -->
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark"><span class="material-symbols-outlined">church</span></div>
+        <div class="name">Heaven To Earth<small>Admin Dashboard</small></div>
+      </div>
+      <div class="topbar-right">
+        <span class="who">Signed in as <b id="who-email">&mdash;</b></span>
+        <button class="icon-btn" id="refresh-btn"><span class="material-symbols-outlined" style="font-size:17px;">refresh</span>Refresh</button>
+        <button class="icon-btn" id="pw-btn"><span class="material-symbols-outlined" style="font-size:17px;">key</span>Password</button>
+        <button class="icon-btn" id="logout-btn"><span class="material-symbols-outlined" style="font-size:17px;">logout</span>Sign Out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="tabs">
+        <button class="tab active" data-view="overview"><span class="material-symbols-outlined" style="font-size:18px;">dashboard</span>Overview</button>
+        <button class="tab" data-view="submissions"><span class="material-symbols-outlined" style="font-size:18px;">description</span>Client Forms</button>
+        <button class="tab" data-view="bookings"><span class="material-symbols-outlined" style="font-size:18px;">event</span>Bookings</button>
+        <button class="tab" data-view="packages"><span class="material-symbols-outlined" style="font-size:18px;">sell</span>Packages</button>
+      </div>
+
+      <!-- Overview -->
+      <section class="view active" id="view-overview">
+        <div class="page-head">
+          <div>
+            <div class="overline">At a glance</div>
+            <h2 style="margin-top:10px;">Overview</h2>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+
+        <div class="page-head" style="margin-top:10px;">
+          <div><h2 style="font-size:20px;">Recent Submissions</h2></div>
+          <button class="btn btn-ghost" id="see-all-btn">View all</button>
+        </div>
+        <div class="table-wrap" id="recent-wrap"></div>
+      </section>
+
+      <!-- Submissions -->
+      <section class="view" id="view-submissions">
+        <div class="page-head">
+          <div>
+            <div class="overline">Client onboarding</div>
+            <h2 style="margin-top:10px;">Client Forms</h2>
+            <p>Every completed intake &amp; agreement packet, with signatures.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <span class="material-symbols-outlined" style="font-size:19px;">search</span>
+            <input type="text" id="search" placeholder="Search by name, email or phone..." />
+          </div>
+        </div>
+        <div class="table-wrap" id="submissions-wrap"></div>
+      </section>
+
+      <!-- Bookings -->
+      <section class="view" id="view-bookings">
+        <div class="page-head">
+          <div>
+            <div class="overline">Sessions</div>
+            <h2 style="margin-top:10px;">Bookings</h2>
+            <p>Paid session bookings will appear here.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <span class="material-symbols-outlined" style="font-size:19px;">search</span>
+            <input type="text" id="bk-search" placeholder="Search bookings..." />
+          </div>
+          <select id="bk-filter" class="select">
+            <option value="">All packages</option>
+          </select>
+        </div>
+        <div class="table-wrap" id="bookings-wrap"></div>
+      </section>
+
+      <!-- Packages -->
+      <section class="view" id="view-packages">
+        <div class="page-head">
+          <div>
+            <div class="overline">Offerings &amp; availability</div>
+            <h2 style="margin-top:10px;">Packages</h2>
+            <p>Turn bookings on/off and edit pricing &mdash; changes go live on the website.</p>
+          </div>
+        </div>
+
+        <div class="master-switch" id="master-switch">
+          <div>
+            <div class="ms-title">Accept new bookings</div>
+            <div class="ms-sub" id="ms-sub">When off, the website shows &ldquo;Bookings closed&rdquo; and hides all booking buttons.</div>
+          </div>
+          <button class="switch" id="bookings-open-switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+        </div>
+
+        <div id="packages-wrap"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Detail drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawer-title">&mdash;</h3>
+        <div class="meta" id="drawer-meta"></div>
+      </div>
+      <button class="drawer-close" id="drawer-close"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Change password modal -->
+  <div class="modal-overlay" id="pw-overlay">
+    <div class="modal">
+      <h3>Change Password</h3>
+      <p class="modal-sub">Set a new password for your admin account.</p>
+      <div class="auth-error" id="pw-error"></div>
+      <div class="pw-success" id="pw-success"></div>
+      <div class="field">
+        <label for="pw-new">New password</label>
+        <input type="password" id="pw-new" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label for="pw-confirm">Confirm new password</label>
+        <input type="password" id="pw-confirm" autocomplete="new-password" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="pw-cancel" style="width:auto;">Cancel</button>
+        <button class="btn btn-gold" id="pw-save" style="width:auto;">Save password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var supa = typeof window.getSupabaseClient === 'function' ? window.getSupabaseClient() : null;
+
+      var el = function (id) { return document.getElementById(id); };
+      var state = { rows: [], filter: '', packages: [], bookings: [], bkFilter: '', bkSearch: '', bookingsOpen: true };
+
+      /* ---------- Section + label maps (mirrors client-forms.html) ---------- */
+      var SECTIONS = [
+        { key: 'intake', title: 'New Client Intake', icon: 'assignment_ind' },
+        { key: 'consent', title: 'Informed Consent', icon: 'gavel' },
+        { key: 'disclosure', title: 'Faith-Based Disclosure', icon: 'menu_book' },
+        { key: 'confidentiality', title: 'Confidentiality', icon: 'lock' },
+        { key: 'telehealth', title: 'Telehealth Consent', icon: 'videocam' },
+        { key: 'boundaries', title: 'Boundaries & Expectations', icon: 'handshake' },
+        { key: 'finance', title: 'Financial Agreement', icon: 'payments' },
+        { key: 'release', title: 'Release of Information', icon: 'forward_to_inbox' },
+        { key: 'wellness', title: 'Wellness & Growth Plan', icon: 'spa' },
+        { key: 'welcome', title: 'Welcome Letter', icon: 'mail' },
+      ];
+
+      function prettify(key) {
+        var s = key.replace(/^[a-z]+_/, '').replace(/_/g, ' ').trim();
+        if (!s) s = key.replace(/_/g, ' ');
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+
+      function fmtDate(iso, withTime) {
+        if (!iso) return '\u2014';
+        var d = new Date(iso);
+        if (isNaN(d)) return iso;
+        var opts = { year: 'numeric', month: 'short', day: 'numeric' };
+        if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
+        return d.toLocaleDateString('en-US', opts);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* ---------- Auth ---------- */
+      function showAuthError(msg) {
+        var e = el('auth-error'); e.textContent = msg; e.classList.add('show');
+      }
+
+      function showApp(email) {
+        el('auth-screen').style.display = 'none';
+        el('app').classList.add('show');
+        el('who-email').textContent = email || 'admin';
+      }
+
+      function showLogin() {
+        el('app').classList.remove('show');
+        el('auth-screen').style.display = 'flex';
+      }
+
+      function initAuth() {
+        if (!supa) { el('config-note').classList.add('show'); return; }
+
+        supa.auth.getSession().then(function (res) {
+          var session = res.data && res.data.session;
+          if (session) { onSignedIn(session); }
+        });
+
+        supa.auth.onAuthStateChange(function (event, session) {
+          if (session) onSignedIn(session);
+          else showLogin();
+        });
+
+        el('login-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          el('auth-error').classList.remove('show');
+          var btn = el('login-btn');
+          btn.disabled = true; btn.textContent = 'Signing in...';
+          supa.auth.signInWithPassword({
+            email: el('email').value.trim(),
+            password: el('password').value,
+          }).then(function (res) {
+            btn.disabled = false; btn.textContent = 'Sign In';
+            if (res.error) { showAuthError(res.error.message || 'Unable to sign in.'); return; }
+          }).catch(function (err) {
+            btn.disabled = false; btn.textContent = 'Sign In';
+            showAuthError('Something went wrong. Please try again.');
+            console.error(err);
+          });
+        });
+      }
+
+      function onSignedIn(session) {
+        var email = session.user && session.user.email;
+        showApp(email);
+        loadSubmissions();
+        loadPackages();
+      }
+
+      el('logout-btn') && el('logout-btn').addEventListener('click', function () {
+        if (supa) supa.auth.signOut();
+        else showLogin();
+      });
+
+      /* ---------- Change password ---------- */
+      function showPwErr(msg) { var e = el('pw-error'); e.textContent = msg; e.classList.add('show'); }
+      function openPw() {
+        el('pw-error').classList.remove('show'); el('pw-success').classList.remove('show');
+        el('pw-new').value = ''; el('pw-confirm').value = '';
+        el('pw-overlay').classList.add('show'); el('pw-new').focus();
+      }
+      function closePw() { el('pw-overlay').classList.remove('show'); }
+
+      el('pw-btn').addEventListener('click', openPw);
+      el('pw-cancel').addEventListener('click', closePw);
+      el('pw-overlay').addEventListener('click', function (e) { if (e.target === el('pw-overlay')) closePw(); });
+      el('pw-save').addEventListener('click', function () {
+        var a = el('pw-new').value, b = el('pw-confirm').value;
+        el('pw-error').classList.remove('show'); el('pw-success').classList.remove('show');
+        if (a.length < 8) { showPwErr('Password must be at least 8 characters.'); return; }
+        if (a !== b) { showPwErr('Passwords do not match.'); return; }
+        if (!supa) { showPwErr('Not connected to Supabase.'); return; }
+        var btn = el('pw-save'); btn.disabled = true; btn.textContent = 'Saving...';
+        supa.auth.updateUser({ password: a }).then(function (res) {
+          btn.disabled = false; btn.textContent = 'Save password';
+          if (res.error) { showPwErr(res.error.message || 'Could not update password.'); return; }
+          el('pw-new').value = ''; el('pw-confirm').value = '';
+          var s = el('pw-success'); s.textContent = 'Password updated successfully.'; s.classList.add('show');
+        }).catch(function (err) {
+          btn.disabled = false; btn.textContent = 'Save password';
+          showPwErr('Something went wrong. Please try again.'); console.error(err);
+        });
+      });
+
+      /* ---------- Data ---------- */
+      function loadSubmissions() {
+        if (!supa) return;
+        el('submissions-wrap').innerHTML = loadingHTML();
+        el('recent-wrap').innerHTML = loadingHTML();
+        supa.from('client_submissions').select('*').order('created_at', { ascending: false })
+          .then(function (res) {
+            if (res.error) {
+              var msg = emptyHTML('error', 'Could not load data', res.error.message);
+              el('submissions-wrap').innerHTML = msg; el('recent-wrap').innerHTML = msg;
+              console.error(res.error); return;
+            }
+            state.rows = res.data || [];
+            renderAll();
+          });
+        loadBookings();
+      }
+
+      function loadBookings() {
+        if (!supa) return;
+        supa.from('bookings').select('*').order('created_at', { ascending: false })
+          .then(function (res) {
+            if (res.error) {
+              state.bookings = [];
+              el('bookings-wrap').innerHTML = emptyHTML('event_busy', 'No bookings yet',
+                'Once Cal.com + Stripe are connected, paid bookings will show here.');
+              return;
+            }
+            state.bookings = res.data || [];
+            renderBookings();
+          });
+      }
+
+      function loadingHTML() { return '<div class="loading"><div class="spinner"></div>Loading...</div>'; }
+      function emptyHTML(icon, title, text) {
+        return '<div class="empty"><span class="material-symbols-outlined">' + icon + '</span>' +
+          '<h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div>';
+      }
+
+      /* ---------- Rendering ---------- */
+      function renderAll() { renderStats(); renderSubmissions(); renderRecent(); }
+
+      function renderStats() {
+        var rows = state.rows;
+        var now = new Date();
+        var weekAgo = new Date(now.getTime() - 7 * 864e5);
+        var monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        var week = rows.filter(function (r) { return new Date(r.created_at) >= weekAgo; }).length;
+        var month = rows.filter(function (r) { return new Date(r.created_at) >= monthStart; }).length;
+        var latest = rows[0] ? (rows[0].full_name || 'Client') : '\u2014';
+
+        var cards = [
+          { ico: 'groups', num: rows.length, lbl: 'Total submissions' },
+          { ico: 'calendar_today', num: week, lbl: 'This week' },
+          { ico: 'calendar_month', num: month, lbl: 'This month' },
+          { ico: 'person', num: latest, lbl: 'Latest client', small: true },
+        ];
+        el('stats').innerHTML = cards.map(function (c) {
+          return '<div class="stat"><div class="ico"><span class="material-symbols-outlined">' + c.ico + '</span></div>' +
+            '<div class="num" style="' + (c.small ? 'font-size:20px;' : '') + '">' + esc(c.num) + '</div>' +
+            '<div class="lbl">' + c.lbl + '</div></div>';
+        }).join('');
+      }
+
+      function rowsHTML(rows) {
+        return rows.map(function (r) {
+          return '<tr data-id="' + esc(r.id) + '">' +
+            '<td><div class="cell-name">' + esc(r.full_name || 'Unnamed client') + '</div>' +
+            '<div class="cell-sub">' + esc(r.email || '') + '</div></td>' +
+            '<td class="cell-hide">' + esc(r.phone || '\u2014') + '</td>' +
+            '<td class="cell-hide">' + fmtDate(r.created_at, true) + '</td>' +
+            '<td><span class="pill"><span class="material-symbols-outlined" style="font-size:14px;">check_circle</span>Complete</span></td>' +
+            '<td style="text-align:right;"><span class="row-view">View &rarr;</span></td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function tableHTML(rows) {
+        return '<table><thead><tr>' +
+          '<th>Client</th><th class="cell-hide">Phone</th><th class="cell-hide">Submitted</th><th>Status</th><th></th>' +
+          '</tr></thead><tbody>' + rowsHTML(rows) + '</tbody></table>';
+      }
+
+      function bindRows(wrap) {
+        wrap.querySelectorAll('tr[data-id]').forEach(function (tr) {
+          tr.addEventListener('click', function () { openDetail(tr.getAttribute('data-id')); });
+        });
+      }
+
+      function renderSubmissions() {
+        var wrap = el('submissions-wrap');
+        var rows = state.rows;
+        if (state.filter) {
+          var q = state.filter.toLowerCase();
+          rows = rows.filter(function (r) {
+            return [(r.full_name || ''), (r.email || ''), (r.phone || '')].join(' ').toLowerCase().indexOf(q) !== -1;
+          });
+        }
+        if (!rows.length) {
+          wrap.innerHTML = emptyHTML('inbox', state.filter ? 'No matches' : 'No submissions yet',
+            state.filter ? 'Try a different search term.' : 'Completed client forms will appear here.');
+          return;
+        }
+        wrap.innerHTML = tableHTML(rows);
+        bindRows(wrap);
+      }
+
+      function renderRecent() {
+        var wrap = el('recent-wrap');
+        var rows = state.rows.slice(0, 5);
+        if (!rows.length) {
+          wrap.innerHTML = emptyHTML('inbox', 'No submissions yet', 'Completed client forms will appear here.');
+          return;
+        }
+        wrap.innerHTML = tableHTML(rows);
+        bindRows(wrap);
+      }
+
+      function renderBookings() {
+        var wrap = el('bookings-wrap');
+        var rows = state.bookings.slice();
+        if (state.bkFilter) rows = rows.filter(function (b) { return String(b.session_type || '').toLowerCase() === state.bkFilter; });
+        if (state.bkSearch) {
+          var q = state.bkSearch.toLowerCase();
+          rows = rows.filter(function (b) {
+            return [(b.client_name || ''), (b.email || ''), (b.phone || '')].join(' ').toLowerCase().indexOf(q) !== -1;
+          });
+        }
+        if (!rows.length) {
+          wrap.innerHTML = emptyHTML('event_available', (state.bkFilter || state.bkSearch) ? 'No matching bookings' : 'No bookings yet',
+            (state.bkFilter || state.bkSearch) ? 'Try a different filter or search.' : 'Once Cal.com + Stripe are connected, paid bookings will show here.');
+          return;
+        }
+        wrap.innerHTML = '<table><thead><tr><th>Client</th><th>Session</th><th>When</th><th>Amount</th><th>Status</th></tr></thead><tbody>' +
+          rows.map(function (b) {
+            return '<tr><td><div class="cell-name">' + esc(b.client_name || '\u2014') + '</div>' +
+              '<div class="cell-sub">' + esc(b.email || '') + '</div></td>' +
+              '<td>' + esc(pkgNameForSession(b.session_type)) + '</td>' +
+              '<td>' + fmtDate(b.starts_at, true) + '</td>' +
+              '<td>' + (b.amount != null ? '$' + esc(b.amount) : '\u2014') + '</td>' +
+              '<td><span class="pill">' + esc(b.status || 'confirmed') + '</span></td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+
+      /* ---------- Detail drawer ---------- */
+      function openDetail(id) {
+        var row = state.rows.filter(function (r) { return String(r.id) === String(id); })[0];
+        if (!row) return;
+        el('drawer-title').textContent = row.full_name || 'Client submission';
+        el('drawer-meta').innerHTML = esc(row.email || '') + (row.phone ? ' &middot; ' + esc(row.phone) : '') +
+          ' &middot; Submitted ' + fmtDate(row.created_at, true);
+        el('drawer-body').innerHTML = detailHTML(row.payload || {});
+        wirePdfButton(row.payload || {});
+        el('overlay').classList.add('show');
+        el('drawer').classList.add('show');
+      }
+
+      // The signed PDF packet lives in a private Storage bucket. Generate a
+      // short-lived signed URL on demand (dashboard user is authenticated).
+      function wirePdfButton(payload) {
+        var btn = el('dl-pdf');
+        if (!btn) return;
+        var path = btn.getAttribute('data-path');
+        if (!path) return;
+        btn.addEventListener('click', function () {
+          if (!supa) { alert('Supabase is not configured.'); return; }
+          btn.disabled = true;
+          var original = btn.innerHTML;
+          btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px;">hourglass_top</span> Preparing...';
+          supa.storage.from('submissions').createSignedUrl(path, 3600).then(function (res) {
+            btn.disabled = false; btn.innerHTML = original;
+            if (res.error || !res.data || !res.data.signedUrl) {
+              console.error(res.error);
+              alert('Could not open the PDF. It may not have been uploaded, or Storage is not set up yet.');
+              return;
+            }
+            window.open(res.data.signedUrl, '_blank', 'noopener');
+          });
+        });
+      }
+
+      function closeDetail() {
+        el('overlay').classList.remove('show');
+        el('drawer').classList.remove('show');
+      }
+
+      function detailHTML(payload) {
+        var used = {};
+        var html = '';
+
+        // Signed PDF packet (all forms + signatures) — if the wizard uploaded one.
+        var pdfHtml = '';
+        if (payload._pdf_path) {
+          pdfHtml = '<div class="sec"><button type="button" id="dl-pdf" data-path="' + esc(payload._pdf_path) + '" ' +
+            'style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:none;' +
+            'padding:11px 18px;border-radius:10px;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;">' +
+            '<span class="material-symbols-outlined" style="font-size:18px;">picture_as_pdf</span>' +
+            'Download signed PDF packet</button></div>';
+        }
+        // Render one key/value row. Any value that is an image data URL (e.g. a
+        // captured signature) is shown as an image, regardless of its key or
+        // which section it lands in.
+        function kvHTML(k, val) {
+          if (typeof val === 'string' && val.indexOf('data:image') === 0) {
+            return '<div class="kv"><span class="k">' + esc(prettify(k)) + '</span>' +
+              '<span class="v sig-box"><img src="' + val + '" alt="signature" /></span></div>';
+          }
+          if (Array.isArray(val)) val = val.join(', ');
+          if (val === '' || val == null) return '';
+          if (/date/.test(k) && /^\d{4}-\d{2}-\d{2}/.test(String(val))) val = fmtDate(val);
+          return '<div class="kv"><span class="k">' + esc(prettify(k)) + '</span><span class="v">' + esc(val) + '</span></div>';
+        }
+
+        SECTIONS.forEach(function (sec) {
+          var entries = Object.keys(payload).filter(function (k) {
+            return k.indexOf(sec.key + '_') === 0;
+          });
+          if (!entries.length) return;
+          var body = entries.map(function (k) {
+            used[k] = true;
+            return kvHTML(k, payload[k]);
+          }).filter(Boolean).join('');
+          if (!body) return;
+          html += '<div class="sec"><div class="sec-title"><span class="material-symbols-outlined" style="font-size:16px;">' +
+            sec.icon + '</span>' + sec.title + '</div>' + body + '</div>';
+        });
+
+        // Anything not matched by a known section prefix
+        var extra = Object.keys(payload).filter(function (k) { return !used[k] && k.charAt(0) !== '_'; });
+        if (extra.length) {
+          var body2 = extra.map(function (k) {
+            return kvHTML(k, payload[k]);
+          }).filter(Boolean).join('');
+          if (body2) html += '<div class="sec"><div class="sec-title"><span class="material-symbols-outlined" style="font-size:16px;">more_horiz</span>Other</div>' + body2 + '</div>';
+        }
+        return pdfHtml + (html || '<div class="empty" style="padding:40px 0;"><p>No detailed data was recorded for this submission.</p></div>');
+      }
+
+      /* ---------- Packages & availability ---------- */
+      var CAT_LABEL = { promo: 'Promotion', single: 'Single Session', multi: 'Multi-Session' };
+
+      function loadPackages() {
+        if (!supa) return;
+        el('packages-wrap').innerHTML = loadingHTML();
+        supa.from('packages').select('*').order('sort_order', { ascending: true }).then(function (res) {
+          if (res.error) {
+            el('packages-wrap').innerHTML = emptyHTML('sell', 'No packages table',
+              'Run supabase-packages.sql in the Supabase SQL editor to enable package management.');
+            console.error(res.error); return;
+          }
+          state.packages = res.data || [];
+          renderPackages();
+          populateBkFilter();
+        });
+        supa.from('app_settings').select('*').eq('key', 'bookings_open').then(function (res) {
+          var row = res.data && res.data[0];
+          state.bookingsOpen = row && row.value ? row.value.open !== false : true;
+          setMasterSwitch(state.bookingsOpen);
+        });
+      }
+
+      function setMasterSwitch(open) {
+        var sw = el('bookings-open-switch');
+        sw.setAttribute('aria-checked', open ? 'true' : 'false');
+        el('ms-sub').innerHTML = open
+          ? 'Bookings are <b style="color:#1c7a4d;">open</b>. The website shows booking buttons for available packages.'
+          : 'Bookings are <b style="color:#b02a2a;">closed</b>. The website hides all booking buttons.';
+      }
+
+      el('bookings-open-switch').addEventListener('click', function () {
+        if (!supa) return;
+        var next = !(state.bookingsOpen);
+        state.bookingsOpen = next; setMasterSwitch(next);
+        supa.from('app_settings').upsert({ key: 'bookings_open', value: { open: next }, updated_at: new Date().toISOString() })
+          .then(function (res) { if (res.error) { console.error(res.error); alert('Could not save. Try again.'); state.bookingsOpen = !next; setMasterSwitch(!next); } });
+      });
+
+      function renderPackages() {
+        var wrap = el('packages-wrap');
+        if (!state.packages.length) {
+          wrap.innerHTML = emptyHTML('sell', 'No packages yet', 'Run supabase-packages.sql to seed your packages.');
+          return;
+        }
+        wrap.innerHTML = '<div class="pkg-grid">' + state.packages.map(pkgCardHTML).join('') + '</div>';
+        state.packages.forEach(wirePkgCard);
+      }
+
+      function pkgCardHTML(p) {
+        // Price & duration are shown read-only here for context; the source of
+        // truth for the actual charge/length is Cal.com. Not editable from here.
+        var priceTxt = p.price_label ? p.price_label
+          : (Number(p.price) === 0 ? 'Free' : '$' + (Number(p.price) % 1 === 0 ? Number(p.price).toFixed(0) : Number(p.price).toFixed(2)));
+        var metaParts = [priceTxt];
+        if (p.duration_minutes) metaParts.push(p.duration_minutes + ' min');
+        if (p.session_count && p.session_count > 1) metaParts.push(p.session_count + ' sessions');
+        var meta = metaParts.join(' \u00b7 ');
+        var promoFields = p.category === 'promo'
+          ? '<div class="mini"><label>Spots limit</label><input type="number" min="0" data-field="spots_limit" value="' + esc(p.spots_limit == null ? '' : p.spots_limit) + '" /></div>' +
+            '<div class="mini"><label>Spots claimed</label><input type="number" min="0" data-field="spots_claimed" value="' + esc(p.spots_claimed || 0) + '" /></div>'
+          : '';
+        var linkField = '<div class="mini" style="grid-column:1 / -1;"><label>Booking link (Cal.com / Calendly URL)</label>' +
+          '<input type="url" data-field="cal_link" placeholder="https://cal.com/your-link  (empty = shows Coming Soon)" value="' + esc(p.cal_link || '') + '" /></div>';
+        return '<div class="pkg-card' + (p.is_active ? '' : ' inactive') + '" data-id="' + esc(p.id) + '">' +
+          '<div class="pkg-top"><div>' +
+          '<span class="pkg-cat">' + (CAT_LABEL[p.category] || p.category) + '</span>' +
+          '<div class="pkg-name">' + esc(p.name) + '</div>' +
+          (meta ? '<div class="pkg-meta">' + meta + '</div>' : '') +
+          '</div></div>' +
+          '<div class="pkg-fields">' + promoFields + linkField + '</div>' +
+          '<div class="pkg-toggles">' +
+          '<div class="pkg-toggle-row"><span class="lbl">Show on website<small>Display this package on the pricing page</small></span>' +
+          '<button class="switch small" data-toggle="is_active" role="switch" aria-checked="' + (p.is_active ? 'true' : 'false') + '"><span class="knob"></span></button></div>' +
+          '<div class="pkg-toggle-row"><span class="lbl">Accept bookings<small>Allow clients to book this package</small></span>' +
+          '<button class="switch small" data-toggle="is_bookable" role="switch" aria-checked="' + (p.is_bookable ? 'true' : 'false') + '"><span class="knob"></span></button></div>' +
+          '</div>' +
+          '<div class="pkg-save-row"><button class="btn btn-gold pkg-save" style="width:auto;">Save changes</button>' +
+          '<span class="pkg-saved">Saved \u2713</span></div>' +
+          '</div>';
+      }
+
+      function wirePkgCard(p) {
+        var card = document.querySelector('.pkg-card[data-id="' + p.id + '"]');
+        if (!card) return;
+
+        card.querySelectorAll('.switch[data-toggle]').forEach(function (sw) {
+          sw.addEventListener('click', function () {
+            var field = sw.getAttribute('data-toggle');
+            var next = sw.getAttribute('aria-checked') !== 'true';
+            sw.setAttribute('aria-checked', next ? 'true' : 'false');
+            if (field === 'is_active') card.classList.toggle('inactive', !next);
+            var patch = {}; patch[field] = next;
+            updatePackage(p, patch, function (ok) {
+              if (!ok) { sw.setAttribute('aria-checked', next ? 'false' : 'true'); if (field === 'is_active') card.classList.toggle('inactive', next); }
+            });
+          });
+        });
+
+        card.querySelector('.pkg-save').addEventListener('click', function () {
+          var patch = {};
+          card.querySelectorAll('input[data-field]').forEach(function (inp) {
+            var f = inp.getAttribute('data-field');
+            if (inp.type === 'number') patch[f] = inp.value === '' ? null : Number(inp.value);
+            else patch[f] = inp.value.trim() === '' ? null : inp.value.trim();
+          });
+          var btn = card.querySelector('.pkg-save'); btn.disabled = true; btn.textContent = 'Saving...';
+          updatePackage(p, patch, function (ok) {
+            btn.disabled = false; btn.textContent = 'Save changes';
+            if (ok) { var s = card.querySelector('.pkg-saved'); s.classList.add('show'); setTimeout(function () { s.classList.remove('show'); }, 1800); }
+            else alert('Could not save changes. Please try again.');
+          });
+        });
+      }
+
+      function updatePackage(p, patch, cb) {
+        if (!supa) { cb && cb(false); return; }
+        supa.from('packages').update(patch).eq('id', p.id).then(function (res) {
+          if (res.error) { console.error(res.error); cb && cb(false); return; }
+          for (var k in patch) p[k] = patch[k];
+          cb && cb(true);
+        });
+      }
+
+      /* Cal.com stores the event *slug* (e.g. "15-minute-consultation") on each
+         booking's session_type. Derive that slug from a package's cal_link so we
+         can both filter and show a friendly package name. */
+      function slugFromLink(link) {
+        if (!link) return '';
+        return String(link).replace(/\/+$/, '').split('/').pop().toLowerCase();
+      }
+
+      function pkgNameForSession(sessionType) {
+        var s = String(sessionType || '').toLowerCase();
+        for (var i = 0; i < state.packages.length; i++) {
+          if (slugFromLink(state.packages[i].cal_link) === s) return state.packages[i].name;
+        }
+        return sessionType || '\u2014';
+      }
+
+      function populateBkFilter() {
+        var sel = el('bk-filter');
+        var opts = '<option value="">All packages</option>' + state.packages.map(function (p) {
+          var slug = slugFromLink(p.cal_link);
+          if (!slug) return '';
+          return '<option value="' + esc(slug) + '">' + esc(p.name) + '</option>';
+        }).join('');
+        sel.innerHTML = opts;
+      }
+
+      el('bk-filter').addEventListener('change', function (e) { state.bkFilter = e.target.value; renderBookings(); });
+      el('bk-search').addEventListener('input', function (e) { state.bkSearch = e.target.value; renderBookings(); });
+
+      /* ---------- Tabs + events ---------- */
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+          document.querySelectorAll('.view').forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          el('view-' + t.getAttribute('data-view')).classList.add('active');
+        });
+      });
+
+      el('see-all-btn').addEventListener('click', function () {
+        document.querySelector('.tab[data-view="submissions"]').click();
+      });
+      el('refresh-btn').addEventListener('click', function () { loadSubmissions(); loadPackages(); });
+      el('search').addEventListener('input', function (e) { state.filter = e.target.value; renderSubmissions(); });
+      el('drawer-close').addEventListener('click', closeDetail);
+      el('overlay').addEventListener('click', closeDetail);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDetail(); closePw(); } });
+
+      /* ---------- Expose minimal API for local design preview ---------- */
+      window.Dashboard = {
+        _preview: function (rows, packages, bookingsOpen) {
+          state.rows = rows || [];
+          showApp('preview@local');
+          renderAll();
+          if (packages) { state.packages = packages; renderPackages(); populateBkFilter(); }
+          if (bookingsOpen != null) { state.bookingsOpen = bookingsOpen; setMasterSwitch(bookingsOpen); }
+        },
+      };
+
+      initAuth();
+    })();
+  </script>
+</body>
+
+</html>

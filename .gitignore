@@ -1,0 +1,15 @@
+# Secrets — NEVER commit these (they belong in Supabase/Resend/Cal.com secrets)
+.env
+.env.*
+!.env.example
+
+# Supabase local/link state
+supabase/.temp/
+supabase/.branches/
+
+# Editor / OS / tooling noise
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
