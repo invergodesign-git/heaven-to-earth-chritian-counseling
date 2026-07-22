@@ -56,6 +56,24 @@
     return undefined;
   }
 
+  // Short sessions only need the Confidentiality Agreement (not the full
+  // 10-form onboarding packet). Matched loosely against the booked event slug.
+  var SHORT_FORM_SLUGS = ['15-minute-consultation', 'free-30-minute-session'];
+
+  function eventSlugOf(detail) {
+    var data = (detail && detail.data) || {};
+    var evt = firstDefined(data.eventType, (data.booking || {}).eventType) || {};
+    return toSlug(firstDefined(evt.slug, data.eventTypeSlug, '') || '');
+  }
+
+  function isShortForm(detail) {
+    var slug = eventSlugOf(detail);
+    for (var i = 0; i < SHORT_FORM_SLUGS.length; i++) {
+      if (slug && slug.indexOf(SHORT_FORM_SLUGS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
   function buildRedirect(detail) {
     var data = (detail && detail.data) || {};
     var booking = firstDefined(data.booking, data.confirmedBooking, data) || {};
@@ -72,22 +90,11 @@
     if (email) params.set('email', email);
     if (uid) params.set('uid', uid);
     if (slug) params.set('event_type', slug);
+    // Free 30-min + 15-min consultation → Confidentiality Agreement only.
+    // All other sessions → full onboarding packet.
+    if (isShortForm(detail)) params.set('form', 'confidentiality');
     var qs = params.toString();
     return 'client-forms.html' + (qs ? '?' + qs : '');
-  }
-
-  // Free 15-minute consultation is intentionally form-free; everything else
-  // leads to the intake form. Slugs are matched loosely against the booked event.
-  var NO_FORM_SLUGS = ['15-minute-consultation'];
-
-  function needsForm(detail) {
-    var data = (detail && detail.data) || {};
-    var evt = firstDefined(data.eventType, (data.booking || {}).eventType) || {};
-    var slug = toSlug(firstDefined(evt.slug, data.eventTypeSlug, '') || '');
-    for (var i = 0; i < NO_FORM_SLUGS.length; i++) {
-      if (slug && slug.indexOf(NO_FORM_SLUGS[i]) !== -1) return false;
-    }
-    return true;
   }
 
   // For PAID events, Cal.com fires `bookingSuccessful` the instant the (still
@@ -110,8 +117,8 @@
     callback: function (e) {
       var detail = e && e.detail;
       try {
-        if (!needsForm(detail)) return;   // e.g. free intro consultation: no paperwork
-        if (paymentPending(detail)) return; // wait until Stripe payment completes
+        // Paid events: wait for Stripe before redirecting.
+        if (paymentPending(detail)) return;
         window.location.href = buildRedirect(detail);
       } catch (err) {
         window.location.href = 'client-forms.html';

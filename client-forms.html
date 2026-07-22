@@ -799,7 +799,7 @@
       </section>
 
       <!-- ============ STEP 4: CONFIDENTIALITY ============ -->
-      <section class="step" data-title="Confidentiality Agreement">
+      <section class="step" data-title="Confidentiality Agreement" data-form="confidentiality">
         <div class="overline">Step 4</div>
         <h1>Confidentiality Agreement</h1>
         <p class="step-lead">This agreement explains how your information will be handled and the circumstances under which confidentiality may be limited.</p>
@@ -1256,6 +1256,7 @@
       var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
       var total = steps.length;
       var current = 0;
+      var shortForm = false; // free-30 / 15-min → Confidentiality Agreement only
 
       var elCur = document.getElementById('cur-step');
       var elTotal = document.getElementById('total-steps');
@@ -1266,6 +1267,44 @@
       var btnSkip = document.getElementById('btn-skip');
       var wizardNav = document.getElementById('wizard-nav');
       var successScreen = document.getElementById('success-screen');
+
+      // Free 30-min + 15-min consultation only need the Confidentiality Agreement.
+      // Detected via ?form=confidentiality (set by cal-embed.js) or the event slug.
+      (function applyShortFormMode() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var formMode = (params.get('form') || '').toLowerCase();
+          var evt = (params.get('event_type') || params.get('eventType') || '').toLowerCase();
+          var SHORT = ['15-minute-consultation', 'free-30-minute-session'];
+          var bySlug = SHORT.some(function (s) { return evt.indexOf(s) !== -1; });
+          if (formMode !== 'confidentiality' && !bySlug) return;
+
+          shortForm = true;
+          var keep = form.querySelector('.step[data-form="confidentiality"]');
+          if (!keep) return;
+
+          steps.forEach(function (s) {
+            if (s === keep) return;
+            s.classList.remove('active');
+            s.setAttribute('data-short-skip', '1');
+            s.style.display = 'none';
+            // Don't let required fields on skipped steps block HTML5 / our validator.
+            s.querySelectorAll('[required]').forEach(function (f) {
+              f.removeAttribute('required');
+              f.dataset.wasRequired = '1';
+            });
+            s.querySelectorAll('.sig-input[data-required="true"]').forEach(function (f) {
+              f.removeAttribute('data-required');
+            });
+          });
+
+          steps = [keep];
+          total = 1;
+          keep.classList.add('active');
+          var over = keep.querySelector('.overline');
+          if (over) over.textContent = 'Agreement';
+        } catch (e) { /* never block the form */ }
+      })();
 
       elTotal.textContent = total;
 
@@ -1482,7 +1521,7 @@
 
         elCur.textContent = current + 1;
         elTitle.textContent = stepEl.dataset.title || '';
-        elFill.style.width = ((current) / (total - 1) * 100) + '%';
+        elFill.style.width = total <= 1 ? '100%' : ((current) / (total - 1) * 100) + '%';
 
         btnBack.hidden = current === 0;
         btnSkip.hidden = stepEl.dataset.optional !== 'true';
@@ -1748,18 +1787,18 @@
         doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.6);
         doc.line(ML, y, ML + CW, y); y += 6;
 
-        // --- Each form starts on its own page ---
-        var steps = form.querySelectorAll('.step');
-        for (var s = 0; s < steps.length; s++) {
-          if (s > 0) addPage();
-          var step = steps[s];
-          var over = step.querySelector('.overline');
-          var h1 = step.querySelector('h1');
-          if (over) { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); setColor(GOLD); ensure(14); doc.text(txt(over).toUpperCase(), ML, y); y += 14; }
-          if (h1) { doc.setFont('times', 'bold'); doc.setFontSize(16); setColor(NAVY); var hl = doc.splitTextToSize(txt(h1), CW); for (var hi = 0; hi < hl.length; hi++) { ensure(20); doc.text(hl[hi], ML, y); y += 20; } }
-          y += 4; doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]); doc.setLineWidth(0.8); doc.line(ML, y, ML + 60, y); y += 12;
-          walk(step);
-        }
+          // --- Each form starts on its own page (skip steps hidden in short mode) ---
+          var pdfSteps = form.querySelectorAll('.step:not([data-short-skip="1"])');
+          for (var s = 0; s < pdfSteps.length; s++) {
+            if (s > 0) addPage();
+            var step = pdfSteps[s];
+            var over = step.querySelector('.overline');
+            var h1 = step.querySelector('h1');
+            if (over) { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); setColor(GOLD); ensure(14); doc.text(txt(over).toUpperCase(), ML, y); y += 14; }
+            if (h1) { doc.setFont('times', 'bold'); doc.setFontSize(16); setColor(NAVY); var hl = doc.splitTextToSize(txt(h1), CW); for (var hi = 0; hi < hl.length; hi++) { ensure(20); doc.text(hl[hi], ML, y); y += 20; } }
+            y += 4; doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]); doc.setLineWidth(0.8); doc.line(ML, y, ML + 60, y); y += 12;
+            walk(step);
+          }
 
         // --- Page numbers / footer on every page ---
         var total = doc.getNumberOfPages();
@@ -1806,12 +1845,14 @@
 
         // Top-level identity columns make the dashboard list fast; the full
         // set of answers + signatures lives in the JSONB `payload` column.
+        // Short-form (free-30 / 15-min) may only have confidentiality_client_name.
         var record = {
-          full_name: data.intake_full_name || data.client_name || '',
+          full_name: data.intake_full_name || data.confidentiality_client_name || data.client_name || '',
           email: data.intake_email || '',
           phone: data.intake_phone || data.client_phone || '',
           payload: data,
         };
+        if (shortForm) data._form_mode = 'confidentiality';
 
         // ---- Signed PDF packet helpers -------------------------------------
         function slugName() {
@@ -1910,15 +1951,20 @@
             }
           }
 
-          setField('intake_full_name', firstOf(['name', 'attendeeName', 'fullName', 'full_name']));
-          setField('intake_email', firstOf(['email', 'attendeeEmail', 'bookerEmail']));
-          setField('intake_phone', firstOf(['phone', 'attendeePhone', 'phoneNumber', 'smsReminderNumber']));
+          var bookName = firstOf(['name', 'attendeeName', 'fullName', 'full_name']);
+          var bookEmail = firstOf(['email', 'attendeeEmail', 'bookerEmail']);
+          var bookPhone = firstOf(['phone', 'attendeePhone', 'phoneNumber', 'smsReminderNumber']);
+          setField('intake_full_name', bookName);
+          setField('intake_email', bookEmail);
+          setField('intake_phone', bookPhone);
+          // Short-form confidentiality step uses its own name field.
+          setField('confidentiality_client_name', bookName);
 
           var raw = {};
           params.forEach(function (v, k) { raw[k] = v; });
           bookingCtx = {
             uid: firstOf(['uid', 'bookingUid', 'bookingId']),
-            event_type: firstOf(['eventType', 'type', 'eventTypeSlug']),
+            event_type: firstOf(['event_type', 'eventType', 'type', 'eventTypeSlug']),
             start_time: firstOf(['startTime', 'date']),
             raw: raw,
           };
